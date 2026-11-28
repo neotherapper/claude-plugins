@@ -52,6 +52,11 @@
       "name": "aegis",
       "source": "./plugins/aegis",
       "description": "Passive vulnerability-coverage for your own sites — fingerprint → known-CVE + misconfig report."
+    },
+    {
+      "name": "game-development",
+      "source": "./plugins/game-development",
+      "description": "Frame-performance diagnosis, game UI, and replay-based playtesting."
     }
   ]
 }

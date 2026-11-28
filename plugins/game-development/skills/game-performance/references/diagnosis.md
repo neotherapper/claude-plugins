@@ -1,0 +1,27 @@
+# Diagnosing and measuring game performance
+
+## Pick the next probe
+
+| Symptom | Probe |
+|---|---|
+| A spike recurs at a predictable interval | Index the slow frames, then profile callbacks with similar cadences. Measure work under the costly callback. Check layout reads after DOM writes, repeated asset/cache setup, synchronous uploads, and work scheduled by tick counts. |
+| Frame time rises with crowds | Compare simulation time, entity updates, render submission, draws and GPU passes on matched state. A held pose can help isolate rendering if the visible workload remains comparable. |
+| Cost rises with resolution or effects | Change internal render scale at the same camera and gameplay state. Inspect the command or GPU pass capture if the result points to pixel work. Use a separate capture run so inspection overhead stays out of timing. |
+| The first shot, spell, scene switch or resume stalls | Compare first and repeated use. Distinguish a fresh browser or graphics context from warm network cache. Record when input became available and check decode, upload, compilation and simulation markers. |
+| Pan or motion looks jagged at steady frame intervals | Track screen position or camera transforms alongside render and simulation ticks. Distinguish pose stepping and damping from frame scheduling, material shimmer, and shadow instability. |
+
+## Report the clocks explicitly
+
+- **Frame-start interval** measures the gap between actual callbacks or frame starts. On the web, record whether it comes from callback entry time or the `requestAnimationFrame` timestamp. Neither establishes physical presentation time.
+- **App work** is elapsed time for the scoped update and render submission. Record exactly what was timed. Keep GPU execution in its own column and state how queries were collected and invalid measurements rejected.
+- **Late frames** use the project’s threshold and report the counted intervals and denominator. Compare the same sample window, active cadence, and workload. At 60 Hz the nominal interval is about 16.67 ms. Long Animation Frames can help diagnose major stalls but Chrome’s 50 ms threshold misses shorter game hitches.
+- **Input response** can measure the browser or engine event through the first submitted frame showing the change. Label this an app-side proxy. Physical input-to-display time requires its own measurement.
+
+## Worked example
+
+In an anonymized local example, a defense game appeared to hold roughly 60 fps, but the raw trace showed over-budget CPU work every seventh replay frame. Stage timings and a CPU profile located the work under a periodic HUD refresh. A rules query looked up terrain through a new presentation snapshot and missed a cache keyed by the simulation object. The refresh rebuilt terrain and the pathfinding map. The fix shared the existing terrain with the snapshot and kept the same HUD refresh cadence. A regression checked terrain identity across updates. The final check compared replay outcomes and counted recurring over-budget frames in fresh matched runs.
+
+## Tool references
+
+- Web frame scheduling and attribution. [MDN animation callbacks](https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame) · [Chrome Long Animation Frames](https://developer.chrome.com/docs/web-platform/long-animation-frames)
+- Browser GPU queries and graphics inspection. [Khronos WebGL timer queries](https://registry.khronos.org/webgl/extensions/EXT_disjoint_timer_query_webgl2/) · [Spector.js](https://github.com/BabylonJS/Spector.js)

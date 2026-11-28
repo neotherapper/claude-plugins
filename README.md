@@ -25,6 +25,7 @@ for the full settings/files matrix.
 | [**idea-forge**](plugins/idea-forge/) | Two-stage business idea pipeline: surface opportunity gaps and evaluate viability. |
 | [**paidagogos**](plugins/paidagogos/) | Structured AI-powered lessons for any topic, rendered in a local visual browser UI. |
 | [**visual-kit**](plugins/visual-kit/) | Shared local visual rendering for the plugins above — the `vk-*` component library, HTTP server, and SurfaceSpec JSON contract. |
+| [**game-development**](plugins/game-development/) | Diagnose game performance, improve game UI, and verify gameplay through real input and replays. |
 
 ### Featured: beacon
 
@@ -56,8 +57,8 @@ the path your agent scans. Claude Code users should stick to the marketplace: ad
 ```
 
 Skills, commands, agents, and hooks are auto-discovered per plugin. Install any of:
-`beacon`, `aegis`, `reframe`, `namesmith`, `draftloom`, `idea-forge`, `paidagogos`, `visual-kit`
-(all `@neotherapper-plugins`).
+`beacon`, `aegis`, `reframe`, `namesmith`, `draftloom`, `idea-forge`, `paidagogos`, `visual-kit`,
+and `game-development` (all `@neotherapper-plugins`).
 
 ### Codex — native plugins
 
@@ -126,6 +127,7 @@ symlink farms expose every skill in place.
 | Plugin | Skills (`--skill` names) |
 |---|---|
 | beacon | `site-recon`, `site-intel`, `site-fleet` |
+| game-development | `game-performance`, `game-ui`, `game-playtest` |
 | aegis | `site-security` |
 | reframe | `site-redesign` |
 | namesmith | `site-naming` |
