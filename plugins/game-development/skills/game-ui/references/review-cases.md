@@ -2,7 +2,7 @@
 
 | Scene | Check in play |
 |---|---|
-| Tactical preview | At the same board state, focus a target, read a legal consequence such as cover or blocked line, commit and inspect the result. Exercise the existing Undo, cancel or interruption path where it belongs to the task. Check exact command count and whether ghost highlights and focus recover. |
+| Tactical preview | At the same board state, focus a target, read a legal consequence such as cover or blocked line, commit and inspect the result. Exercise the existing Undo, cancel or interruption path where it belongs to the task. Check exact command count and whether ghost highlights and focus recover. If the first tap only previews, verify the second tap or separate confirmation on the touch path before comparing it with keyboard. |
 | Crowded combat | Compare one blocked or armored hit, one accepted hit, and a burst while a more important warning is active. Verify what each cue communicates at normal camera distance, including with audio off or reduced motion when supported. Keep the warning aligned with the real effect. |
 | Production or strategy board | Show a genuine bottleneck and a legal action that affects it. Check that a player can find the constrained component, identify what to do, and tell whether it worked. Validate pan, focus, layering and state indicators in a dense scene. |
 | Modal or pause menu | Enter, change focus, dismiss and resume via the relevant input modes. Check pointer lock or input capture, restored focus, pressed-state cleanup and accidental double activation. Include a real narrow view or device when layout is part of the task. |
