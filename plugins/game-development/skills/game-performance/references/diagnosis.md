@@ -17,6 +17,12 @@
 - **Late frames** use the project’s threshold and report the counted intervals and denominator. Compare the same sample window, active cadence, and workload. At 60 Hz the nominal interval is about 16.67 ms. Long Animation Frames can help diagnose major stalls but Chrome’s 50 ms threshold misses shorter game hitches.
 - **Input response** can measure the browser or engine event through the first submitted frame showing the change. Label this an app-side proxy. Physical input-to-display time requires its own measurement.
 
+## Check whether smoothing adds delay
+
+Keep the same inputs and simulation events. Compare continuous pose motion at the game’s supported caps and on an irregular callback schedule. For a change to interpolation, record the age of the rendered pose and app-side time to the first submitted frame that acknowledges input. Keep discrete impacts and other authority on their existing tick and check pause, scene changes or replay seeks where relevant. Record the actual observed cadence for hardware runs.
+
+For portable exports, keep one row per frame with run ID, frame or event index and interval, work and GPU durations in milliseconds where available. Keep a missing interval or unsupported GPU measurement empty and retain sample counts per metric. Break late-frame streaks between runs and use the same percentile method for baseline and candidate.
+
 ## Worked example
 
 In an anonymized local example, a defense game appeared to hold roughly 60 fps, but the raw trace showed over-budget CPU work every seventh replay frame. Stage timings and a CPU profile located the work under a periodic HUD refresh. A rules query looked up terrain through a new presentation snapshot and missed a cache keyed by the simulation object. The refresh rebuilt terrain and the pathfinding map. The fix shared the existing terrain with the snapshot and kept the same HUD refresh cadence. A regression checked terrain identity across updates. The final check compared replay outcomes and counted recurring over-budget frames in fresh matched runs.
