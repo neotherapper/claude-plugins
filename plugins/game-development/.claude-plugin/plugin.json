@@ -1,0 +1,14 @@
+{
+  "name": "game-development",
+  "version": "0.1.0",
+  "description": "Diagnose game performance, improve game UI, and verify playable changes with matched evidence.",
+  "author": {
+    "name": "Georgios Pilitsoglou",
+    "url": "https://pilitsoglou.com",
+    "github": "neotherapper"
+  },
+  "homepage": "https://github.com/neotherapper/claude-plugins/tree/main/plugins/game-development",
+  "repository": "https://github.com/neotherapper/claude-plugins",
+  "license": "MIT",
+  "keywords": ["game-development", "frame-pacing", "game-ui", "playtest", "webgl"]
+}
