@@ -55,7 +55,7 @@ so there is still exactly one copy of every skill — the one under `plugins/`.
 | **Commands** | `commands/*.md` | (custom prompts deprecated → skills) | `.opencode/commands/*.md` | `.agents/workflows/*.md` (`/name`) | Hooks / custom-agent prompt |
 | **Subagents** | `agents/*.md` | `.codex/agents/*.toml` | `.opencode/agents/*.md` | plugin `agents/` | `.kiro/agents/*.json` |
 | **MCP config** | `.mcp.json` | `~/.codex/config.toml` `[mcp_servers.*]` | `opencode.json` `mcp` key | `.agents/mcp_config.json` (`serverUrl` for remote) | `.kiro/settings/mcp.json` (`url` for remote) |
-| **Plugin/marketplace primitive** | ✅ `.claude-plugin/marketplace.json` | ❌ none (skills + AGENTS.md only) | JS/TS plugins in `.opencode/plugins/` | `agy plugin` (`plugin.json` bundle) | "Powers" (IDE only) |
+| **Plugin/marketplace primitive** | ✅ `.claude-plugin/marketplace.json` | ✅ native marketplace and skill folders | JS/TS plugins in `.opencode/plugins/` | `agy plugin` (`plugin.json` bundle) | "Powers" (IDE only) |
 
 Legend: **workspace** = committed in this repo and shared with everyone who clones it. Global
 (per-user `~/…`) paths exist for every tool too but are out of scope — a marketplace repo should

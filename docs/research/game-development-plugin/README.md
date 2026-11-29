@@ -46,6 +46,18 @@ Version 0.1.0 shipped performance, UI and playtest. Version 0.2.0 adds rendering
 - Ship the initial plugin as instructions and small templates. Existing Playwright and project tools can run the workflow. Evaluate reusable scripts once two games expose the same useful seam. Add hooks, MCP, subagents or Mastra only where a demonstrated workflow needs them and the host supports them.
 - Test portable installs through the repository’s marketplace, skill sync and copied-skill checks. Test Claude Code and Codex on the same prompts. Include one true trigger and one close non-game prompt per skill to catch over-triggering.
 
+## Version 0.3.0 coverage
+
+Version 0.3.0 adds `game-production` for prototype decisions, vertical slices, core gameplay and save changes, release readiness, and maintenance. Its conditional references cover playable slices, game monetization, and release or compatibility checks. The commerce reference records offer, eligibility, entitlement, reversal and support evidence. The applicable partner terms stay with the project. The four diagnostic and verification skills keep their own narrower triggers. Each skill is self-contained, so a copied directory can open its references without the marketplace or other skills.
+
+Version 0.3.0 also includes `game-architecture` for module ownership, reuse, and state boundaries. Its two conditional references cover architectural choices and compatibility checks. The architecture research and portfolio codebase audit live in the Nikai Knowledge Vault under `knowledge/verticals/gaming/reference/game-codebase-architecture-and-reuse.md`.
+
+Use the project’s diagnostics and testing tools before adopting vendor skills. PlayCanvas, Phaser and Unity publish engine-specific skills, and Epic publishes a Claude Code skill and editor integration. Chromium and Playwright have tool-owned skills for traces and input. Babylon graph authoring and Spector frame inspection are separate workflows, and Blender’s `bpy` CLI can be paired with separately maintained authoring skills. Each option gets an in-game acceptance check on the matching version before becoming a project default.
+
+The packaging check uses the marketplace validator, standalone copy checks, and clean Claude Code and Codex installs. The discovery checks include playable milestones, legacy replays, release compatibility, frame pacing, shader appearance, tactical HUDs and real-input regression. Adjacent tests cover unrelated web UI, SQL performance and an editor-only rigging task. Codex selected all 12 intended workflows or exclusions in a synthetic test. A free OpenCode run selected 11 of 12 and routed the editor-only rigging request to production. The description now assigns isolated editor and asset tasks to their specialists. Codex passed the same set after the change and the free-model rerun timed out. Two separate Codex tasks read only their relevant production reference, one for a vertical slice and one for release compatibility. These are bounded checks of the descriptions and available skill files. A full production release and human playtesting still need project evidence.
+
+Version 0.3.0 includes `game-research` for existing titles. Its supporting files cover gameplay, art and production, review enumeration and commercial evidence, and a reusable dossier. The Nikai audit is at `research/guides/game-research-dossier-audit-2026-11-29.md`. The Riftbreaker example uses a first-party console feature check, a dated promotion timeline and a Steam storefront snapshot, and records the review API redirect instead of claiming review-level coverage.
+
 ## Pilot evidence
 
 | Case | Observed result | Evidence still needed |

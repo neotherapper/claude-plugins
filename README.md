@@ -25,7 +25,7 @@ for the full settings/files matrix.
 | [**idea-forge**](plugins/idea-forge/) | Two-stage business idea pipeline: surface opportunity gaps and evaluate viability. |
 | [**paidagogos**](plugins/paidagogos/) | Structured AI-powered lessons for any topic, rendered in a local visual browser UI. |
 | [**visual-kit**](plugins/visual-kit/) | Shared local visual rendering for the plugins above — the `vk-*` component library, HTTP server, and SurfaceSpec JSON contract. |
-| [**game-development**](plugins/game-development/) | Diagnose game performance, improve rendering and game UI, and verify gameplay through real input and replays. |
+| [**game-development**](plugins/game-development/) | Research existing games, plan playable milestones and releases, review codebase boundaries, diagnose performance, improve rendering and UI, and verify gameplay through real input and replays. |
 
 ### Featured: beacon
 
@@ -43,11 +43,10 @@ In future sessions, ask questions about the site and Beacon routes directly to t
 
 ## Installation (30-second setup)
 
-Two ways in. **Claude Code** installs a plugin as a managed bundle that updates when we ship.
-**Every other harness** gets the skills through the universal [`skills` CLI](https://github.com/vercel-labs/skills)
-(`npx skills add`), which copies each skill folder, whole, to
-the path your agent scans. Claude Code users should stick to the marketplace: adding
-`-a claude-code` on top of it gives you every skill twice.
+**Claude Code and current Codex clients** install plugins through the marketplace.
+Use the universal [`skills` CLI](https://github.com/vercel-labs/skills) to copy skill folders
+for other harnesses or for a skills-only install. Use one installation route per client
+to avoid duplicate skills.
 
 ### Claude Code
 
@@ -127,7 +126,7 @@ symlink farms expose every skill in place.
 | Plugin | Skills (`--skill` names) |
 |---|---|
 | beacon | `site-recon`, `site-intel`, `site-fleet` |
-| game-development | `game-performance`, `game-rendering`, `game-ui`, `game-playtest` |
+| game-development | `game-research`, `game-production`, `game-architecture`, `game-performance`, `game-rendering`, `game-ui`, `game-playtest` |
 | aegis | `site-security` |
 | reframe | `site-redesign` |
 | namesmith | `site-naming` |

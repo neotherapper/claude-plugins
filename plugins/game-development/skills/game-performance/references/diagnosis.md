@@ -23,11 +23,19 @@ Keep the same inputs and simulation events. Compare continuous pose motion at th
 
 For portable exports, keep one row per frame with run ID, frame or event index and interval, work and GPU durations in milliseconds where available. Keep a missing interval or unsupported GPU measurement empty and retain sample counts per metric. Break late-frame streaks between runs and use the same percentile method for baseline and candidate.
 
+## Check burst and recovery phases
+
+Compare the same scenario in its quiet, hardest and recovery phases. Keep deterministic work counts such as active entities, updates, allocations or draw submissions with each phase's timing tails. If changing update cadence or putting inactive work to sleep, assert equivalent authoritative outcomes when entities wake, become blocked or return after a transition. Hold power mode and pacing stable. Record battery or thermal state where available. For GPU timers, record feature support, precision and capture flags. Use a separate ordinary run for representative pacing when debugging tools change the workload.
+
 ## Worked example
 
 In an anonymized local example, a defense game appeared to hold roughly 60 fps, but the raw trace showed over-budget CPU work every seventh replay frame. Stage timings and a CPU profile located the work under a periodic HUD refresh. A rules query looked up terrain through a new presentation snapshot and missed a cache keyed by the simulation object. The refresh rebuilt terrain and the pathfinding map. The fix shared the existing terrain with the snapshot and kept the same HUD refresh cadence. A regression checked terrain identity across updates. The final check compared replay outcomes and counted recurring over-budget frames in fresh matched runs.
 
 ## Tool references
+
+- Browser CPU, layout and memory. Use the browser's Performance and Memory panels, or its compatible CLI or MCP skill if installed and the project permits it. [Chrome Performance](https://developer.chrome.com/docs/devtools/performance) · [Memory diagnostics](https://developer.chrome.com/docs/devtools/memory-problems) · [Chrome DevTools CLI/MCP](https://github.com/ChromeDevTools/chrome-devtools-mcp)
+
+- Active work and paced platform measurements. [Factorio sleeping entities](https://www.factorio.com/blog/post/fff-148) · [Factorio frame pacing](https://www.factorio.com/blog/post/fff-261) · [Chrome WebGPU developer features](https://developer.chrome.com/docs/web-platform/webgpu/developer-features)
 
 - Web frame scheduling and attribution. [MDN animation callbacks](https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame) · [Chrome Long Animation Frames](https://developer.chrome.com/docs/web-platform/long-animation-frames)
 - Browser GPU queries and graphics inspection. [Khronos WebGL timer queries](https://registry.khronos.org/webgl/extensions/EXT_disjoint_timer_query_webgl2/) · [Spector.js](https://github.com/BabylonJS/Spector.js)
