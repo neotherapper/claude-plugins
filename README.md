@@ -43,11 +43,10 @@ In future sessions, ask questions about the site and Beacon routes directly to t
 
 ## Installation (30-second setup)
 
-Two ways in. **Claude Code** installs a plugin as a managed bundle that updates when we ship.
-**Every other harness** gets the skills through the universal [`skills` CLI](https://github.com/vercel-labs/skills)
-(`npx skills add`), which copies each skill folder, whole, to
-the path your agent scans. Claude Code users should stick to the marketplace: adding
-`-a claude-code` on top of it gives you every skill twice.
+**Claude Code and current Codex clients** install plugins through the marketplace.
+Use the universal [`skills` CLI](https://github.com/vercel-labs/skills) to copy skill folders
+for other harnesses or for a skills-only install. Use one installation route per client
+to avoid duplicate skills.
 
 ### Claude Code
 

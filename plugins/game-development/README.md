@@ -52,4 +52,4 @@ Use one installation route per client. Standalone skill folders share plain name
 - “Make it clear which tile this unit can reach and what will happen when I commit. Verify a canceled action as well.”
 - “Play the first encounter through real input. Verify pause and retry, then attach the shortest repro for any failure.”
 
-Start from the game’s own engine and diagnostics. When the task needs command or API guidance, use the matching vendor tool or skill for the installed version. The game supplies its scenarios, controls, build and test commands, target hardware and budgets. See the [research and comparable skills](../../docs/research/game-development-plugin/README.md).
+Start from the game’s own engine and diagnostics. When the task needs command or API guidance, use the matching vendor tool or skill for the installed version. The game supplies its scenarios, controls, build and test commands, target hardware and budgets. See the [research and comparable skills](https://github.com/neotherapper/claude-plugins/blob/main/docs/research/game-development-plugin/README.md).
