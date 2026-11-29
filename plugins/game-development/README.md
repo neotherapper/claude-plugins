@@ -1,9 +1,12 @@
 # Game Development
 
-Four skills for agents working on playable games. They use the game’s existing engine, build commands, replays and browser or engine tools.
+Seven skills for agents researching existing games and building or maintaining original games. For playable builds, they use the game’s existing engine, commands, replays and diagnostic tools.
 
 | Skill | Use it for | What to expect |
 |---|---|---|
+| `game-research` | Game dossiers, competitor and mechanics research, art and production, player reviews, sales and launch promotion | A cited dossier with feature coverage, review methodology, commercial metrics and a dated campaign timeline. |
+| `game-production` | Prototype, vertical slice, core rules, release candidate, game monetization, save/replay compatibility or a shipped-game hotfix | A bounded playable task, a build with acceptance evidence, or a release and recovery decision. |
+| `game-architecture` | Codebase structure, shared modules, simulation and presentation, ECS, or save, replay and multiplayer boundaries | A state and dependency map, a module boundary with real consumers, and compatibility checks. |
 | `game-performance` | Recurring hitches, frame pacing, input delay and GPU or loading cost | A measured repro, a profile of the likely cause, and a matched comparison with device, backend and raw timings. |
 | `game-rendering` | Shaders, textures, lighting, VFX and asset appearance | A matched in-game A/B with the gameplay camera, runtime import checks and measured cost where relevant. |
 | `game-ui` | HUD, controls, menus, tactical previews, telegraphs and combat feedback | Matched in-game evidence showing what a player can read and what happens when they act. |
@@ -18,7 +21,7 @@ Install from the marketplace:
 /plugin install game-development@neotherapper-plugins
 ```
 
-For a local checkout, run `claude --plugin-dir /path/to/claude-plugins/plugins/game-development` from the game’s project directory. In Claude Code, invoke `/game-development:game-performance`, `/game-development:game-ui`, `/game-development:game-playtest`, or `/game-development:game-rendering`. You can also describe the task directly.
+For a local checkout, run `claude --plugin-dir /path/to/claude-plugins/plugins/game-development` from the game’s project directory. In Claude Code, invoke `/game-development:game-research`, `/game-development:game-production`, `/game-development:game-architecture`, `/game-development:game-performance`, `/game-development:game-ui`, `/game-development:game-playtest`, or `/game-development:game-rendering`. You can also describe the task directly.
 
 ## Codex
 
@@ -33,16 +36,20 @@ To use a development checkout, pass its absolute path to `codex plugin marketpla
 
 ```bash
 npx skills@latest add neotherapper/claude-plugins \
-  --skill game-performance --skill game-rendering --skill game-ui --skill game-playtest -a codex --copy -y
+  --skill game-research --skill game-production --skill game-architecture --skill game-performance --skill game-rendering --skill game-ui --skill game-playtest -a codex --copy -y
 ```
 
 Use one installation route per client. Standalone skill folders share plain names. If the target already has another `game-playtest` such as OpenAI Game Studio’s, use the native marketplace install to keep both under their plugin names.
 
 ## Try it
 
+- “Research The Riftbreaker. Inventory its features, break down its art and tech, analyse player reviews, and trace sales and promotion back to dated sources.”
+- “Plan a vertical slice for this original tactics game and define the evidence for the first candidate build.”
+- “Two of our games load models through the same module. Which code should move, and how do we prove both games still load?”
+- “Compare paid models for this game, then define how we’d test one unlock and handle a refund.”
 - “Find why this floor shimmers in a camera pan. Test one fix at gameplay zoom and check the graphics cost.”
 - “Find the repeating hitch in this combat replay. Compare raw frame times on the same device before and after the fix.”
 - “Make it clear which tile this unit can reach and what will happen when I commit. Verify a canceled action as well.”
 - “Play the first encounter through real input. Verify pause and retry, then attach the shortest repro for any failure.”
 
-Game repositories supply their own scenario names, supported controls, target hardware and budgets. See the [research and comparable skills](../../docs/research/game-development-plugin/README.md).
+Start from the game’s own engine and diagnostics. When the task needs command or API guidance, use the matching vendor tool or skill for the installed version. The game supplies its scenarios, controls, build and test commands, target hardware and budgets. See the [research and comparable skills](../../docs/research/game-development-plugin/README.md).

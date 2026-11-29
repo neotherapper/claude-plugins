@@ -9,7 +9,13 @@
 
 Before asking a reviewer for preferences, give them the same starting state and observe their first action and explanation. Record where they looked, what they thought would happen, and what they understood after the result. A captured clip demonstrates which cues were rendered. An observed playtest demonstrates how someone interpreted them.
 
+## Accessible task paths
+
+Run one complete task through the affected UI with keyboard and any supported assistive setup relevant to the change. Check accessible labels, the focused control on entry and exit, and whether the target, error or result can be understood through the expected sense. Keep meaningful visual alternatives for audio-only cues and stable alternatives for motion-only cues where applicable. Record the browser, OS and assistive technology used. Keep automated semantics checks, actual assistive input and player feedback distinct.
+
 ## References
+
+- Task-level barrier and narration checks. [WCAG 2.2](https://www.w3.org/TR/WCAG22/) · [Xbox UI narration](https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/114) · [Accessible Player Experiences](https://accessible.games/accessible-player-experiences/)
 
 - Threat hierarchy, silhouettes and effect boundaries. [Riot Games on clarity](https://www.leagueoflegends.com/en-us/news/dev/clarity-in-league/)
 - Feedback during repeated hits and armor interactions. [Supergiant’s Hades patch notes](https://www.supergiantgames.com/blog/hades-the-nighty-night-update-patch-notes/)

@@ -1,0 +1,15 @@
+# Game research dossier template
+
+Use for full game dossiers. Keep the main Markdown document readable. For large feature or review collections keep an optional companion table of IDs, aggregate tags and source links, referenced from the main file.
+
+1. **Identity and scope** — Title and aliases, studio/publisher, store IDs, edition and DLC, platform, language and region, version or date, release status, observation date and guiding decision. Record exactly what was played, tested, viewed or read.
+2. **Experience and feature inventory** — Audience, player promise, genre and loop. Inventory features with `feature | platform/edition/version | shipped/announced/retired | how verified | source`. Describe onboarding, progression, content, accessibility, controls, saves and platform differences. Link additional detail when exhaustive enumeration is large.
+3. **Mechanics and design** — Key player choices, rules, economy, combat or interaction, failure/recovery, pacing, difficulty, systems interactions, modes and later play. Include observations with timecodes or build/conditions and separate them from numerical rules.
+4. **Art, UX and audio direction** — Representative scenes, camera, composition, palette, shape, lighting, VFX, animation, HUD, readability, audio cues and music. Attribute explanations about intent or technique to their source.
+5. **Development and technology** — Developer and contributor credits, key milestones and duration, engine and tools, asset/audio pipelines, networking or other architecture, testing, build process, constraints and production lessons. Name scope and evidence quality for each claim.
+6. **Player and critic reception** — Per-store rating and written-review denominator; collection method, date, filters, unique records retrieved, pages, stop reason and coverage. Cover positive and negative themes, divergent evidence, and shifts after major patches. Use distinct sections for critics and community discussion.
+7. **Distribution, monetization and traction** — Regional prices, platforms, bundles, subscription access, demos and expansions. Use `metric | value/band | unit and scope | period | evidence class | source` for downloads, sales and every other measure that matters. Preserve unavailable figures.
+8. **Promotion timeline** — Use `date | channel/market | event and creative | source | outcome evidence`. Include pricing windows, storefront activity, creator coverage and ads where observable. Report the search scope and open attribution questions.
+9. **Coverage and implications** — Mark every section covered, partial, unavailable or inapplicable. Include important contradictions, evidence still needed, dates likely to change, and any original design experiments the findings justify. Summarize search methods and point to the full sources.
+
+Attach citations to their claims. For each important gap, record what source was checked and what evidence would resolve it. For a comparison, use the same evidence fields and distinguish a verified difference from missing evidence about a game.

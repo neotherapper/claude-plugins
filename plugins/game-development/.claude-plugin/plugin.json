@@ -1,7 +1,7 @@
 {
   "name": "game-development",
-  "version": "0.2.0",
-  "description": "Diagnose game performance, improve rendering and UI, and verify playable changes with matched evidence.",
+  "version": "0.3.0",
+  "description": "Research existing games and plan, build, verify and maintain original games with production, architecture, performance, rendering, UI and playtest workflows.",
   "author": {
     "name": "Georgios Pilitsoglou",
     "url": "https://pilitsoglou.com",
