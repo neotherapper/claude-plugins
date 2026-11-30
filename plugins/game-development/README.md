@@ -8,7 +8,7 @@ Seven skills for agents researching existing games and building or maintaining o
 | `game-production` | Prototype, vertical slice, core rules, release candidate, game monetization, save/replay compatibility or a shipped-game hotfix | A bounded playable task, a build with acceptance evidence, or a release and recovery decision. |
 | `game-architecture` | Codebase structure, shared modules, simulation and presentation, ECS, or save, replay and multiplayer boundaries | A state and dependency map, a module boundary with real consumers, and compatibility checks. |
 | `game-performance` | Recurring hitches, frame pacing, input delay and GPU or loading cost | A measured repro, a profile of the likely cause, and a matched comparison with device, backend and raw timings. |
-| `game-rendering` | Shaders, textures, lighting, VFX and asset appearance | A matched in-game A/B with the gameplay camera, runtime import checks and measured cost where relevant. |
+| `game-rendering` | Shaders, textures, lighting, VFX and Blender asset QA | A matched in-game A/B, runtime import checks, and a shared runner for game-owned asset QA adapters. |
 | `game-ui` | HUD, controls, menus, tactical previews, telegraphs and combat feedback | Matched in-game evidence showing what a player can read and what happens when they act. |
 | `game-playtest` | Gameplay smoke tests, regression checks and structured playtests | Real-input verification, replay or state evidence, and a clear account of failures and remaining coverage. |
 
