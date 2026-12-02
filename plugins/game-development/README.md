@@ -41,6 +41,12 @@ npx skills@latest add neotherapper/claude-plugins \
 
 Use one installation route per client. Standalone skill folders share plain names. If the target already has another `game-playtest` such as OpenAI Game Studio’s, use the native marketplace install to keep both under their plugin names.
 
+When two clients give different instructions, compare the installed version and resolved source. Use `claude plugin list --json` and `codex plugin list --marketplace neotherapper-plugins --json`. A marketplace configured from a checkout follows that checkout. Check its revision against the release you intend to use. Discovery, a recorded skill read, and a verified game result are separate checks.
+
+## Pick the lead skill
+
+For a game task that crosses skills, begin with the requested proof. Use rendering for a visual fix, UI for the player's decision, playtest for real-input or replay acceptance, and performance for a timing claim. Add another skill or its evidence when the task has a second deliverable. Within each skill, open the supporting reference for the current case.
+
 ## Try it
 
 - “Research The Riftbreaker. Inventory its features, break down its art and tech, analyse player reviews, and trace sales and promotion back to dated sources.”

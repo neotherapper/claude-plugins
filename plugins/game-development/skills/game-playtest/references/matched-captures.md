@@ -1,0 +1,13 @@
+# Matched gameplay captures
+
+Use this when comparing two builds, camera modes, or an exact replay on a touch-sized viewport.
+
+1. **Identify the build actually served.** Pin the baseline before editing. Record each build ID and served entry bundle, asset version or manifest fingerprint per preview. Recheck after rebuilding, restarting or switching hosts. Keep baseline and candidate outputs separate. A reachable URL, unchanged port or matching title is only a readiness check.
+2. **List the required views.** Give each camera or device one before/after pair. Match the replay or starting save, seed, loadout, target, tick and phase across pairs. Within each view, lock the camera path, zoom, viewport, DPR, render tier and other relevant settings. For a changing shot, capture the same lead-in, decisive event and recovery. Archive an earlier screenshot as context when its build or state is uncertain. If it is the only recoverable baseline, report the comparison it actually supports.
+3. **Separate capture from input coverage.** An existing replay or controllable clock can align the frames. Check the event and game state after stepping or seeking. Record the input method, fixture or playback used, and physical device or emulation separately. If keyboard confirmation locks an exact target for a touch-size clip, run a separate tap or gesture and check its outcome. Stepped frames and video timestamps are visual evidence. Measure live pacing in an ordinary run with recording off.
+4. **Compare the smallest useful state record.** For a presentation-only change, compare the pre-action, decisive and post-action records. Use the affected target IDs, accepted order or event sequence and the rules state that answers the question. On a mismatch, save the first divergence before recording additional takes. Keep the fixture in the game’s existing test or tooling path when the same setup will be reused.
+5. **Return a small evidence set.** Attach a paired clip per required view or a labelled grid, a representative still if useful, and one manifest with build, scenario, input method, viewport and outcome. Check the files exist and inspect the decisive beat. Use the manifest to find the frame before reading individual screenshots or traces.
+
+## Example
+
+A 390 × 844 phone-emulated combat review compares Battlefield and Follow. Both before/after pairs use the same wave, target and hit tick. The capture uses the replay clock and exact confirmation coordinates. A separate touch run checks that a rejected aim leaves the action available, a valid tap casts it, and the next move is accepted. A concise receipt records both camera pairs and states which device, input and rendering measurements were actually exercised.

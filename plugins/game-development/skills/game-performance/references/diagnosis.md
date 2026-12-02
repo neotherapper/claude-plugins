@@ -31,6 +31,12 @@ Compare the same scenario in its quiet, hardest and recovery phases. Keep determ
 
 In an anonymized local example, a defense game appeared to hold roughly 60 fps, but the raw trace showed over-budget CPU work every seventh replay frame. Stage timings and a CPU profile located the work under a periodic HUD refresh. A rules query looked up terrain through a new presentation snapshot and missed a cache keyed by the simulation object. The refresh rebuilt terrain and the pathfinding map. The fix shared the existing terrain with the snapshot and kept the same HUD refresh cadence. A regression checked terrain identity across updates. The final check compared replay outcomes and counted recurring over-budget frames in fresh matched runs.
 
+## Qualify matched benchmark pairs
+
+- Before collecting samples, record the requested count and window, warm-up, order, and any project-defined quiet, power or thermal criterion. On a shared machine, sequence the timing runs apart from builds, unit suites, captures and other known competing jobs. Record host conditions around both arms and mark any known interruption in the run log.
+- Compare build and replay identity, outcome, measured window and relevant workload for each pair. A quiet timing claim uses pairs whose two arms both meet the qualification. Keep each rejected pair and its reason in the raw log. Retry only the missing pairs when comparable conditions return. Keep optional profiling or GPU-query passes separate when they change pacing.
+- Report the number of qualifying pairs and frames per arm, and how the supplied counts relate to the requested runs. If some runs are still pending, report the completed qualified result as preliminary and name the missing repetitions or coverage. Keep mixed-load diagnostics available with their own label.
+
 ## Tool references
 
 - Browser CPU, layout and memory. Use the browser's Performance and Memory panels, or its compatible CLI or MCP skill if installed and the project permits it. [Chrome Performance](https://developer.chrome.com/docs/devtools/performance) · [Memory diagnostics](https://developer.chrome.com/docs/devtools/memory-problems) · [Chrome DevTools CLI/MCP](https://github.com/ChromeDevTools/chrome-devtools-mcp)
