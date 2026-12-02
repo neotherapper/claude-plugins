@@ -20,6 +20,12 @@ For denied or previewed actions, capture the reason or resulting feedback and co
 - **Evidence** — real input events, fixture or command injection, replay playback, or human observation. Attach the relevant state or event assertions, trace, and screenshots or clips.
 - **Remaining coverage** — untested modes, devices, save types, or checks still needed for the feature.
 
+## Several games in one run
+
+Inventory each requested title or mode with its owner, revision, launch command, ready signal, starting fixture, normal input and observable success. Use distinct outputs and browser profiles or ports where they can conflict. When shared-host capacity is unknown, start with one live browser or engine run and parallelize independent source or report work. Increase live concurrency only while the builds and captures remain repeatable. Keep timing sample windows isolated from competing jobs.
+
+Report one row per requested case with pass, fail or blocked status, exact scope and a link to its evidence or shortest repro. A title whose suite passes still needs the named playable scenario when the task asks for it. Inspect the smallest representative artifact for each case before producing a combined report.
+
 ## References
 
 - Browser interaction and inspectable traces. Use the project's Playwright package or existing runner. If choosing an agent-operated CLI, consult its publisher's usage skill. [Playwright Trace Viewer](https://playwright.dev/docs/trace-viewer) · [Playwright CLI skills](https://github.com/microsoft/playwright.dev/blob/main/agent-cli/skills.mdx)
