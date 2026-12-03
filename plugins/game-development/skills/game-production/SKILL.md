@@ -14,3 +14,5 @@ description: Plan or implement an original game's playable prototype, vertical s
 5. **Leave a decision the owner can verify.** Report the exact playable build, brief or patch, expected and observed outcome, artifacts, device and save coverage, and the remaining decision. If a human review or target is needed, record that evidence gap alongside completed checks.
 
 Use the reference for the active phase. When choosing a local, free or hosted model for a game task, consult [model selection and verification](references/model-selection.md). Keep scene budgets, engine commands, platform approval and release responsibilities in the owning project.
+
+For testing audience demand, promoting a playable build or evaluating acquisition spend, use `game-promotion` when available. Pass along the tested build, what is currently playable and any launch dependencies.

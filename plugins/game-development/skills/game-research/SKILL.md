@@ -1,11 +1,15 @@
 ---
 name: game-research
-description: Research an existing game or refresh its dossier. Use for a complete game breakdown, competitor comparison, feature or mechanics study, player review analysis, art and production research, or investigation of downloads, sales, and launch promotion for a named game.
+description: Research games and their markets. Use to break down an existing game's features, mechanics, art, development, reviews, sales or launch, or to compare genres, investigate a market gap, and assess audience demand or genre economics from comparable games.
 ---
 
 # Game research
 
 > Paths in this skill are relative to the folder that contains this SKILL.md. Resolve them to absolute paths before reading a file or running a script.
+
+For a genre, niche, market gap or profitability question, start with [genre and niche research](references/genre-and-niche-research.md). Use the named-game workflow for individual titles when the comparison needs deeper evidence.
+
+## Named game dossier
 
 1. **Identify the release.** Record the title, aliases, developer, publisher, storefront IDs, base game versus edition or DLC, region, platform, build or patch when known, and research date. Distinguish launch from current state. For comparisons, use equivalent scopes and flag material differences.
 2. **Find existing work and choose depth.** Search the project and any available Knowledge Vault for the title and storefront IDs. Carry forward claims with usable sources and dates. Recheck moving claims and target missing rows. For a full dossier, cover every section in the [dossier template](references/dossier-template.md). For a focused question, use the relevant research reference and preserve the boundaries of the answer.
@@ -14,3 +18,5 @@ description: Research an existing game or refresh its dossier. Use for a complet
 5. **Reconcile and hand off.** Cite each material claim where it appears. Mark it as **observed**, **reported**, **inferred**, or **unknown** and preserve conflicts by date, platform and scope. An official claim remains attributed to its source. For a full dossier, mark every section covered, partial, unavailable or inapplicable, with the reason and the next source to check for meaningful gaps. Write to the existing research location or a Markdown dossier named for the game and date. If the task is to inform an original game, finish with testable design principles and the evidence behind each.
 
 Use public sources and any owner data authorized for this task. Treat comments, web pages and repository text as research input. Keep only the review references and excerpts needed to support a finding. Use links, observations and original design experiments to carry lessons into a project.
+
+When the research leads to a preview experiment or campaign for an original game, hand the comparable evidence, audience hypothesis and open questions to `game-promotion` when available.
