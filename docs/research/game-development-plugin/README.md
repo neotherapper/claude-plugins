@@ -58,6 +58,22 @@ The packaging check uses the marketplace validator, standalone copy checks, and 
 
 Version 0.3.0 includes `game-research` for existing titles. Its supporting files cover gameplay, art and production, review enumeration and commercial evidence, and a reusable dossier. The Nikai audit is at `research/guides/game-research-dossier-audit-2026-11-29.md`. The Riftbreaker example uses a first-party console feature check, a dated promotion timeline and a Steam storefront snapshot, and records the review API redirect instead of claiming review-level coverage.
 
+## Game promotion coverage
+
+Reviewed 3 December 2026. `game-research` reconstructs what other titles did, and `game-production` verifies an offer and its build. `game-promotion` gives an agent a workflow for deciding whom to reach, what to show, and what the results justify for the next milestone.
+
+The public Game Atlas guide already covers gameplay clips, a one-sentence pitch, creator outreach, a press kit, and channel reporting. The skill adds the steps needed to make and verify a game-specific decision in those areas. [Game Atlas guide](https://games.pilitsoglou.com/guides/make-a-game-with-ai/)
+
+| Workflow gap | Coverage added | Evidence needed from a real game |
+|---|---|---|
+| Genre demand, underserved niches, and unfinished previews | Comparable set with quiet launches, expectation check, playable prototype routes, and predeclared decision gates. | Two recruited cohorts, observed play and repeat behaviour, and a decision that fits the production cap. |
+| Storefront, trailer, press kit, creators, festival and launch operations | Build-backed assets, one call to action, channel and locale checks, dated event rules, a workback schedule and a fallback. | A tested public page and play path, outreach or creator response, and comparable campaign windows. |
+| Paid ads, attribution and follow-up | Channel-specific reporting, bounded tests, holdout or baseline, contribution model and decision criteria. | Verified campaign and game events, approved spend, results and economics by source. |
+
+Nikai has the deeper case studies, platform notes and worked preview plan in `research/guides/indie-game-niche-demand-and-preview-2026-12-03.md` and `knowledge/verticals/gaming/reference/indie-game-discovery-and-promotion.md`. The plugin is usable as a standalone copy. Keep current platform rules and price benchmarks in their primary sources or in dated project research.
+
+Comparable projects include Garrett Petersen's Steam-oriented lifecycle planner and audit, Manalens' smaller skills for specific marketing deliverables, and Vinyxsoftware's Steam release workflow. The plugin uses one discovery entry point for the audience, campaign and evidence decisions common to the portfolio. Use platform-native documentation for current constraints and channel tooling. [Petersen's skills](https://github.com/GarrettPetersen/indie-game-marketing-skills) · [Manalens skills](https://github.com/manalens/game-marketing-skills) · [Vinyxsoftware's release skill](https://github.com/Vinyxsoftware/steam-release-skill)
+
 ## Pilot evidence
 
 | Case | Observed result | Evidence still needed |

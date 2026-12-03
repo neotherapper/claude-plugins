@@ -1,0 +1,16 @@
+# Genre and niche research
+
+## Set the decision
+
+Name the platform, region, audience, intended price, team scope and investment decision. Write a hypothesis in the form “Players of these games want this experience under this constraint.” Define what would disprove it. Treat mobile, browser, subscription and paid Steam audiences on their own terms.
+
+## Compare the market
+
+1. **Record comparable denominators.** For each data source, capture the eligible release window, sample size, release age, price and payment model, genre assignment, outcome window, threshold, and method. Record the median and the share crossing a meaningful threshold when available. Show hits and total releases. Label review proxies, modelled gross, actual receipts and profit. Keep unlike cohorts in separate tables. Check survivorship, tag changes, overlapping tags, and missing quiet or failed releases before reaching a decision.
+2. **Screen 12–20 comparables for a substantive niche study.** Search at least two relevant tags or player-language phrases. Include breakouts, ordinary and quiet paid games, close substitutes, free alternatives and upcoming supply. Start with a manageable set and state omissions when evidence is thin. Deduplicate editions and related prototypes for quantitative comparisons. Record each title's date, platform, base price or access, store ID, buyer promise, mechanics, review scope, source, and why it belongs. Equalize release ages and prices before comparing outcomes. Treat the hand-picked group as design evidence and use defined release cohorts for market rates.
+3. **Look for an underserved job players already pursue.** Read relevant positive and critical reviews, current patch notes and independent player discussions. Record which games and filters were sampled, the obstacle, what players actually did, and a linked example. Look for repetition across titles or audiences and existing workarounds. Find disconfirming cases that already satisfy the same need. Distinguish discoverability problems, onboarding, production constraints and a true missing experience. Label what is a hypothesis, early corroboration, or verified preview behaviour.
+4. **Estimate the cost to serve that audience.** Record scope, labour and opportunity cost, production and marketing expenses, localization, support and royalties. Compare conservative/base/upside net contribution per retained copy, with discounts, taxes where applicable, returns and platform or publisher deductions. Divide the cost target by net contribution to get a break-even unit count. State assumptions and keep developer payouts, cash costs and earned profit distinct. Reject broad profitability rankings based only on modeled gross.
+
+## Deliver the evidence and next decision
+
+Return a dated source table with comparable rows, commercial denominators, limitations, the opportunity and its strongest counterexample. Rank candidates by demand evidence, reachable audience, an observable difference, build feasibility and economics. Include the small preview, metric, denominator and result that would change the decision. For a public guide, label charts with population, sample size, window and evidence type, and include a text or tabular equivalent. Hand playtest recruitment, preview distribution and campaign instrumentation to `game-promotion` when available.

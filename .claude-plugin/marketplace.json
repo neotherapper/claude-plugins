@@ -56,7 +56,7 @@
     {
       "name": "game-development",
       "source": "./plugins/game-development",
-      "description": "Game research, production, architecture, performance, rendering, UI, and replay-based playtesting."
+      "description": "Game research, production, promotion, architecture, performance, rendering, UI, and replay-based playtesting."
     }
   ]
 }

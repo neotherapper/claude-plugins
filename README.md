@@ -25,7 +25,7 @@ for the full settings/files matrix.
 | [**idea-forge**](plugins/idea-forge/) | Two-stage business idea pipeline: surface opportunity gaps and evaluate viability. |
 | [**paidagogos**](plugins/paidagogos/) | Structured AI-powered lessons for any topic, rendered in a local visual browser UI. |
 | [**visual-kit**](plugins/visual-kit/) | Shared local visual rendering for the plugins above — the `vk-*` component library, HTTP server, and SurfaceSpec JSON contract. |
-| [**game-development**](plugins/game-development/) | Research existing games, plan playable milestones and releases, review codebase boundaries, diagnose performance, improve rendering and UI, and verify gameplay through real input and replays. |
+| [**game-development**](plugins/game-development/) | Research existing games, plan playable milestones and releases, test demand and promote games, review codebase boundaries, diagnose performance, improve rendering and UI, and verify gameplay through real input and replays. |
 
 ### Featured: beacon
 
@@ -126,7 +126,7 @@ symlink farms expose every skill in place.
 | Plugin | Skills (`--skill` names) |
 |---|---|
 | beacon | `site-recon`, `site-intel`, `site-fleet` |
-| game-development | `game-research`, `game-production`, `game-architecture`, `game-performance`, `game-rendering`, `game-ui`, `game-playtest` |
+| game-development | `game-research`, `game-production`, `game-promotion`, `game-architecture`, `game-performance`, `game-rendering`, `game-ui`, `game-playtest` |
 | aegis | `site-security` |
 | reframe | `site-redesign` |
 | namesmith | `site-naming` |
