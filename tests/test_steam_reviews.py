@@ -88,6 +88,32 @@ class Collect(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "resume from cursor '\\*'"):
             run(fake, retries=3)
 
+    def test_checkpoint_lets_a_failed_run_resume_without_refetching(self):
+        import tempfile
+        pages = {'*': {'query_summary': {'total_reviews': 4}, 'reviews': [review(1), review(2)], 'cursor': 'B'},
+                 'B': {'reviews': [review(3)], 'cursor': 'C'},
+                 'C': {'reviews': [review(4)], 'cursor': 'D'},
+                 'D': {'reviews': []}}
+
+        class DiesAtC(FakeSteam):
+            def __call__(self, url):
+                if '"cursor": "C"' in urllib.parse.unquote(url):
+                    raise ConnectionResetError('reset')
+                return super().__call__(url)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            checkpoint = Path(tmp) / 'partial.json'
+            with self.assertRaises(RuntimeError):
+                run(DiesAtC(pages), retries=1, checkpoint=checkpoint, checkpoint_every=1)
+            self.assertTrue(checkpoint.exists())
+            fake = FakeSteam(pages)
+            meta, reviews = run(fake, checkpoint=checkpoint, checkpoint_every=1)
+        self.assertEqual(sorted(r['recommendationid'] for r in reviews), ['1', '2', '3', '4'])
+        self.assertEqual(meta['query_summary'], {'total_reviews': 4})
+        self.assertEqual(meta['resumed_from'], 'C')
+        page_cursors = [p['cursor'] for p in fake.inputs if p['num_per_page'] != 0]
+        self.assertEqual(page_cursors, ['C', 'D'])
+
 
 class Summarize(unittest.TestCase):
     @staticmethod
@@ -131,6 +157,15 @@ class Summarize(unittest.TestCase):
         picked = sr.cards(42, reviews)
         self.assertEqual([c['recommendationid'] for c in picked], ['1', '3'])
         self.assertTrue(picked[0]['url'].endswith('/recommended/42/'))
+
+    def test_cards_state_their_purchase_scope(self):
+        picked = sr.cards(42, [review(1, steam=False, free=True), review(2)])
+        self.assertEqual([(c['steam_purchase'], c['received_for_free']) for c in picked], [(False, True), (True, False)])
+
+    def test_summary_carries_a_citable_provenance_line(self):
+        s = sr.summarize(self.meta((1, 1), (0, 0), (1, 1), total=1), [review(1)])
+        self.assertEqual(s['provenance'], 'steam_reviews.py collect 42, snapshot 2026-12-10T00:00:00+00:00')
+        self.assertIn('Cite as: steam_reviews.py collect 42', sr.render(s))
 
 
 if __name__ == '__main__':

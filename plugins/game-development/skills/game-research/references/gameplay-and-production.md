@@ -11,12 +11,14 @@ Use this reference for a feature inventory, a close reading of a mechanic or pre
 
 ## Describe art direction at play distance
 
+- When no build or gameplay recording is examined, download and view the store screenshots and frames from an official trailer before writing about art or UI, and label them promotional. A section written from store text alone is marked partial.
 - Compare at least two representative scenes or states when available. Document camera and composition, visual hierarchy, silhouette, scale, palette and value, lighting, materials, environment, character and animation language, VFX, HUD and typography, and how those choices affect readability.
 - Listen to gameplay and compare the soundtrack or credited audio where available. Note music cues and transitions, combat or UI audio, spatial or ambient cues, voice coverage, and their role in feedback and mood. Use captions, credits and timestamped examples. Record whether the mix is heard in context.
 - Keep observations, designer intent and technique separate. A shot can show a soft shadow or strong rim light. Attribute intent to an interview and implementation to a technical source or direct measurement. Record art, audio and asset-pipeline claims with the date and scope they were described for.
 
 ## Establish how it was built
 
+- Some store pages show an age check before mature content. Read the store's public data API instead, which for Steam is `appdetails` with its content descriptors, media and DLC lists. Send no age-check or other cookies, and change no headers. Record a site that refuses a plain request as unavailable and use another source.
 - Start with credits, studio or publisher posts, conference talks, technical interviews, production diaries, SDK or engine case studies, and authorized public source. Follow named tools and contributor roles back to original statements. Search early prototypes, postmortems, patch retrospectives and versioned source for changes across development.
 - Check engine and version by platform, languages, renderer and graphics APIs, simulation or physics, networking, middleware, asset and audio pipeline, teams and outsourcing, production timeline, testing, build and release workflow, and live operations when documented. Retain the dates and scopes of statements. An engine used in a portfolio piece or the technology serving the game's website establishes only that context.
 - For open source, pin a commit/tag, link the relevant file or build configuration, and check the separate code and asset licences. When source is unavailable, use disclosed information or authorized public runtime observations and label inferences with their rationale. Record which important parts of the stack remain unknown.

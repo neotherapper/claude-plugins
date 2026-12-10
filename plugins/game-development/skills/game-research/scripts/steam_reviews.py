@@ -6,10 +6,10 @@ Standard library only. Run with Python 3.9 or newer:
     python3 -I steam_reviews.py summarize <outdir> [--store-language english]
     python3 -I steam_reviews.py cards <appid> <outdir> [--language english] [--limit 8]
 
-`collect` makes one pass with every language and purchase type, so every subtotal can be
-computed from the same deduplicated corpus. Per-filter `query_summary` totals are not used for
-subtotals: a filter the endpoint does not recognise is ignored without an error, and some apps
-return a language-filtered summary that disagrees with the corpus.
+`collect` makes one pass with every language and purchase type, so language, year and playtime
+splits come from one deduplicated corpus. Purchase splits come from separate filtered summaries,
+because the per-review `steam_purchase` flag cannot make them. A long run saves `partial.json` in
+<outdir> as it goes; run the same command again after a failure and it resumes from there.
 """
 import argparse
 import collections
@@ -64,13 +64,33 @@ def purchase_filters(appid, fetch, retries, sleep, log, store_language):
     return out
 
 
-def collect(appid, fetch=http_get, retries=12, sleep=time.sleep, pause=1.2, cursor='*', store_language='english'):
-    """Page through every review. Returns (meta, reviews). Stops on an empty page or a repeated cursor."""
+def collect(appid, fetch=http_get, retries=12, sleep=time.sleep, pause=1.2, cursor='*', store_language='english',
+            checkpoint=None, checkpoint_every=25):
+    """Page through every review. Returns (meta, reviews). Stops on an empty page or a repeated cursor.
+
+    With `checkpoint` (a path), progress is saved every `checkpoint_every` pages and when a page
+    fails, and an existing checkpoint is resumed instead of starting again.
+    """
     params = {**BASE_INPUT, 'appid': int(appid)}
-    seen, cursors, log = {}, {cursor}, []
-    summary, pages, stop = None, 0, 'unknown'
+    seen, log = {}, []
+    summary, pages, stop, resumed_from = None, 0, 'unknown', None
+    checkpoint = Path(checkpoint) if checkpoint else None
+    if checkpoint and checkpoint.exists():
+        saved = json.loads(checkpoint.read_text())
+        cursor = resumed_from = saved['cursor']
+        seen, pages, summary, log = saved['reviews'], saved['pages'], saved['query_summary'], saved['retries']
+    cursors = {cursor}
+
+    def save():
+        if checkpoint:
+            checkpoint.write_text(json.dumps({'cursor': cursor, 'pages': pages, 'query_summary': summary,
+                                              'retries': log, 'reviews': seen}))
     while True:
-        response = call({**params, 'cursor': cursor}, fetch, retries, sleep, log)
+        try:
+            response = call({**params, 'cursor': cursor}, fetch, retries, sleep, log)
+        except RuntimeError:
+            save()
+            raise
         pages += 1
         if summary is None:
             summary = response.get('query_summary')
@@ -86,6 +106,8 @@ def collect(appid, fetch=http_get, retries=12, sleep=time.sleep, pause=1.2, curs
             break
         cursors.add(nxt)
         cursor = nxt
+        if pages % checkpoint_every == 0:
+            save()
         sleep(pause)
     meta = {
         'appid': int(appid),
@@ -95,6 +117,7 @@ def collect(appid, fetch=http_get, retries=12, sleep=time.sleep, pause=1.2, curs
         'pages': pages,
         'unique_reviews': len(seen),
         'stop_reason': stop,
+        'resumed_from': resumed_from,
         'purchase_filters': purchase_filters(appid, fetch, retries, sleep, log, store_language),
         'retries': log,
     }
@@ -133,6 +156,8 @@ def summarize(meta, reviews, store_language='english'):
     return {
         'appid': meta['appid'],
         'snapshot_utc': meta['snapshot_utc'],
+        # Cite the corpus with this line; raw downloads and their folders are temporary.
+        'provenance': f"steam_reviews.py collect {meta['appid']}, snapshot {meta['snapshot_utc']}",
         'collection': {'unique_reviews': len(reviews), 'reported_total': reported,
                        'coverage_percent': pct(len(reviews), reported), 'stop_reason': meta['stop_reason'],
                        'pages': meta['pages'], 'retries': len(meta['retries'])},
@@ -165,6 +190,7 @@ def render(summary):
     lines = [
         f"Snapshot {summary['snapshot_utc']}: {c['unique_reviews']:,} unique reviews of {c['reported_total']} "
         f"reported ({c['coverage_percent']}%), stop: {c['stop_reason']}, pages {c['pages']}, retries {c['retries']}.",
+        f"Cite as: {summary['provenance']} (never a local folder path).",
         '', '| scope | reviews | positive | share | source |', '|---|---|---|---|---|',
         row('All reviews, all languages', summary['all_reviews'], 'corpus'),
         row('Bought on Steam, all languages', summary['steam_purchases'], 'purchase_type 3'),
@@ -191,7 +217,10 @@ def cards(appid, reviews, language='english', limit=8):
     out = []
     for up in (True, False):
         picked = [r for r in pool if r['voted_up'] is up and len(r['review'].split()) >= 8][:limit]
+        # The purchase fields let a reader state the cards' scope; on a free-to-play game every
+        # review carries steam_purchase, so the flag cannot narrow cards to buyers there.
         out += [{'sentiment': 'positive' if up else 'negative', 'recommendationid': r['recommendationid'],
+                 'steam_purchase': bool(r.get('steam_purchase')), 'received_for_free': bool(r.get('received_for_free')),
                  'hours_at_review': round(r['author']['playtime_at_review'] / 60, 1),
                  'url': f"https://steamcommunity.com/profiles/{r['author']['steamid']}/recommended/{appid}/",
                  'text': r['review'][:420]} for r in picked]
@@ -210,9 +239,11 @@ def main(argv=None):
     out = Path(args.outdir)
     if args.command == 'collect':
         out.mkdir(parents=True, exist_ok=True)
-        meta, reviews = collect(args.appid, store_language=args.store_language)
+        partial = out / 'partial.json'
+        meta, reviews = collect(args.appid, store_language=args.store_language, checkpoint=partial)
         (out / 'reviews.json').write_text(json.dumps(reviews))
         (out / 'collection.json').write_text(json.dumps(meta, indent=1))
+        partial.unlink(missing_ok=True)
         print(json.dumps({k: meta[k] for k in ('unique_reviews', 'stop_reason', 'pages')}))
         return 0
     meta = json.loads((out / 'collection.json').read_text())
