@@ -41,5 +41,7 @@ jobs:
         run: bash tests/validate-reframe-helpers.sh
       - name: Game rendering asset QA runner
         run: node --test tests/test_blender_asset_qa.mjs
+      - name: Game research Steam review collector (offline)
+        run: python3 tests/test_steam_reviews.py
       - name: Fingerprint coverage (Phase 3 + reference)
         run: bash tests/validate-fingerprinting.sh
