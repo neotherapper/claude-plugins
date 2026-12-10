@@ -83,8 +83,11 @@ def collect(appid, fetch=http_get, retries=12, sleep=time.sleep, pause=1.2, curs
 
     def save():
         if checkpoint:
-            checkpoint.write_text(json.dumps({'cursor': cursor, 'pages': pages, 'query_summary': summary,
-                                              'retries': log, 'reviews': seen}))
+            # Write then rename, so a run killed mid-save keeps the previous checkpoint intact.
+            tmp = checkpoint.with_suffix('.tmp')
+            tmp.write_text(json.dumps({'cursor': cursor, 'pages': pages, 'query_summary': summary,
+                                       'retries': log, 'reviews': seen}))
+            tmp.replace(checkpoint)
     while True:
         try:
             response = call({**params, 'cursor': cursor}, fetch, retries, sleep, log)
