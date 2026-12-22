@@ -47,7 +47,7 @@ For "plan this app", "plan this game" or "plan my channel".
 3. **Open a work folder:** `node <checker>/bin/hq.mjs open <slug>`. It prints the folder. The slug is lowercase with hyphens; reuse the product's existing one. If you invented a name for the product, mark it "our guess" on the page; the slug stays. If it returns an unfinished folder with a plan in it, continue from that plan.
 4. **Write only `ideas/<slug>/PLAN.md`,** one page. Open `references/plan-format.md`, and `references/app.md`, `references/game.md` or `references/youtube.md` for the kind.
    - `Closest rival:` under "The promise": the rival hardest to beat, usually the simplest or cheapest. Name one thing it does not offer, going by its own page, that is true on the platform you plan. "Easier" or "less setup" alone is not a reason. With none, write "No reason yet to choose this" and make finding one the next step.
-   - `Could earn by:` under it: what people pay for, a first price (our guess, based on the rivals' prices) and when you ask for it. The roadmap asks for money before the stage that adds more content or features.
+   - `Could earn by:` under it: what people pay for, a first price (our guess, based on the rivals' prices) and when you ask for it. The roadmap asks for money before the stage that adds more content or features. Money with no price (adverts, a platform's payout, affiliate): name instead the first level or rule that unlocks it, with its source and date, or "not checked yet".
    - A new plan has stage `planned`. Use `idea` only if the user says they are only considering it.
    - Fill in what the user did not say and mark it "our guess", rules and targets too.
    - `next`: one person can do it this week, without building if possible, and its result could change the plan.
@@ -91,7 +91,7 @@ For "update the plan for".
 
 1. `node <checker>/bin/hq.mjs open <slug>`. An unfinished work folder comes back by itself. Read what is in it first.
 2. Was the plan never saved (no `PLAN.md` for this product in the plans copy)?
-   - Decisions already holds the user's answers (rows not marked "our guess"): run the reviews if they were not done, then carry on.
+   - No question is left in `waiting_on_owner`, and the answers stand under Decisions: run the reviews if they were not done, then carry on.
    - No answers from the user: show the page and its questions again, and stop.
    - Answers: go to step 7 of "Plan a product".
 3. Open `references/plan-format.md` before you change any file.

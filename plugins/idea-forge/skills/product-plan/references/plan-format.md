@@ -54,7 +54,7 @@ Never write `stage` into `status`.
 
 1. `## The promise`: what it is, for whom, why someone would pay. Then two lines:
    - `Closest rival:` the rival hardest to beat (usually the simplest or cheapest), with a link, the date you read it, and one thing its own page does not offer on your platform, or `No reason yet to choose this`. If you could not search, write `Closest rival: rivals not checked yet`.
-   - `Could earn by:` what people pay for, a first price (our guess, based on the rivals' prices) and when you ask for it.
+   - `Could earn by:` what people pay for, a first price (our guess, based on the rivals' prices) and when you ask for it. Money with no price: see SKILL.md step 4.
 2. `## Roadmap`: one `### Stage name` per stage, each with a `Done when:` line and tick boxes. All ticked means done, the first unfinished stage is now, the rest are later. No percentages, no dates.
 3. `## Decisions`: a table with decision, why, date. A replaced decision stays, marked as replaced. One row holds the goal: where the number comes from and which result makes you stop or change.
 4. `## Rules we don't break`
@@ -124,7 +124,7 @@ Done when: a baker gets a start time and every step time for one white loaf.
 Done when: every baker who came back has been asked to pay 3 EUR once for own recipes.
 
 - [ ] Show what saving your own recipes will do
-- [ ] Ask for the payment before building it
+- [ ] Ask for the payment before building it, and say openly that it is not there yet
 
 ### Own recipes
 
