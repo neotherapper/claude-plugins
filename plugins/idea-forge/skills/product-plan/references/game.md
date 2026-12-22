@@ -40,7 +40,7 @@ Put only the tests for this genre in `design.md`. A puzzle has no battle test.
 ## Usual mistakes
 
 - Content, menus and progression before one round is fun.
-- Multiplayer in the first version: it needs players online at once, servers and moderation.
+- Multiplayer in the first version that nobody asked for: online play needs players at once, servers and moderation. If the user asked for it, keep it and ask: same device or online?
 - Planning art that one person cannot make or buy in a consistent style.
 - Testing only with its maker, who already knows the rules.
 - Phone as a target, never tried on a real phone.

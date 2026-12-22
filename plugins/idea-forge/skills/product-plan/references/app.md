@@ -11,6 +11,19 @@ Open this when `kind` is `app`: tools, sites, bots and services.
 | `MARKET.md`, `data/competitors.csv` | Before a price is set or before launch |
 | `experiments/…` | For each guess that would sink the product if wrong |
 
+## What to build it with
+
+Choose on the first page and write the choice under Decisions, marked "our guess" until the user agrees. Look at:
+
+- The quickest way to reach the first platform.
+- What the maker already uses in other products.
+- What one codebase can cover.
+- What each store or platform forbids.
+
+## The first ten users
+
+No store or search brings them. Name the place where they are and the message you will post or send there. Put both in the plan.
+
 ## Research
 
 - What people do today instead, including paper, a spreadsheet or nothing.
@@ -19,6 +32,8 @@ Open this when `kind` is `app`: tools, sites, bots and services.
 - Where the people already are, and whether that place allows a link.
 - The rules and fees of the store or platform, on its own pages, with the date.
 - Personal data: what is kept, where, and whether it can stay on the device.
+- Speed on a cheap phone.
+- Use without a mouse: touch and keyboard.
 
 ## Usual mistakes
 

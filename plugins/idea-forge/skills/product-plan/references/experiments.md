@@ -16,7 +16,7 @@ Work in a work folder: `node <checker>/bin/hq.mjs open <slug>` (`<checker>` and 
 | `running` | Started; the rules are locked |
 | `worked` | `pass_if` was met |
 | `did-not-work` | `stop_if` was met |
-| `unclear` | Neither rule was met, or too few people to tell |
+| `unclear` | Neither rule was met, or fewer people than the rule names |
 | `stopped` | Ended before there was an answer |
 | `seen` | Measured without a test set first. Never write a rule for it afterwards |
 
@@ -61,7 +61,7 @@ decide_by: "2027-02-14"
 ## What we do next
 ```
 
-Save it as `assumption`. Do not write `started` or `locked` by hand.
+Save it as `assumption`. Never write `started` or `locked` by hand, not even to make a check pass.
 
 ## Start
 
@@ -77,18 +77,20 @@ Without the script, leave the state `assumption` and tell the user the rules are
 
 ## Close
 
-1. Collect what happened. Write the three sections.
+Never locked: close it as `seen` and say so. `seen` needs a `result`; if nothing was measured, use `stopped`.
+
+1. Collect what happened. Write the three sections. In a paid test, "What happened" holds no counts at all: "2 of 40 visitors paid" is a sales figure.
 2. Propose a state from the rules as written, the likely reason, and what to do next.
 3. Show this to the user, ask what they decide, and stop.
 4. After the answer, set `state`, `result` and `decision` (what the user chose). A failed test can still lead to another try.
-5. If `playbook` names a channel, propose the change to that channel's page in your message. Change nothing there without the user's yes.
+5. If `playbook` names a channel, write the change to that channel's page as text in your message. Do not make it: `save` takes only the product's own files.
 6. Run the check and save.
 
 ## Results
 
 A result is a count of a total with a date: `result: {count: 3, of: 12, at: "2027-02-14"}`. Say "3 of 12", never only "25%", and never "proven".
 
-0 of n does not mean never. It still allows about 3 in n: 0 of 30 still allows about 1 in 10. With few people, say "too few to tell".
+0 of n does not mean never. From about 30 people on, a rough rule is that it still allows about 3 in n: 0 of 30 allows about 1 in 10. With fewer people, say only "too few to tell".
 
 **Sales and money are private.** When the count is of buyers, payments, sales or income, write `result: private` in the file. Put the figure only in the numbers folder, in `<slug>.yaml`, under the experiment's short name:
 
@@ -97,4 +99,4 @@ experiments:
   <short-name>: {count: 0, of: 0, at: "2027-02-14", source: typed by hand}
 ```
 
-Add to the file if it exists; do not replace it. With no numbers folder, write the figure nowhere and tell the user it was not kept. The state word (`worked`) stays in the plan. The text of the plan never says how many bought or how much came in. A target such as `pass_if: "4 or more strangers pay"` is allowed.
+Add to the file if it exists; do not replace it. With no numbers folder, write the figure nowhere and tell the user it was not kept. The state word (`worked`) stays in the plan. No plan or experiment text says how many bought or how much came in. In a paid test the file holds no counts, not even of visitors. The counts go only to the numbers folder. A target such as `pass_if: "4 or more strangers pay"` is allowed.

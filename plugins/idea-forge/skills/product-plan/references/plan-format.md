@@ -36,7 +36,7 @@ The header needs `type`, `title` and `description` (one line, 160 characters at 
 |---|---|---|
 | `kind` | yes | `app`, `game`, `youtube` |
 | `platform` | yes | `{built: [...], planned: [...]}`, both lists, from `web`, `installable-web`, `telegram-bot`, `telegram-mini-app`, `iphone`, `android`, `desktop`, `steam`, `itch`, `youtube`, `other` |
-| `stage` | yes | `idea`, `planned`, `building`, `live`, `parked`, `stopped` |
+| `stage` | yes | `idea`, `planned`, `building`, `live`, `parked`, `stopped`. A new plan is `planned`; `idea` only if the user is only considering it |
 | `who_pays` | yes | One line: who pays, or who the money comes from |
 | `north_star` | from `planned` on | `{measure, target, by}`, or `{experiment: <slug>--<short-name>}` |
 | `genre` | games | `tower-defence`, `strategy`, `action`, `survival`, `management`, `tactics-rpg`, `puzzle`, `card`, `casual`, `story` |
@@ -44,7 +44,7 @@ The header needs `type`, `title` and `description` (one line, 160 characters at 
 | `next` | no, but always fill it | One step that can be done this week |
 | `waiting_on_owner` | no | A list of `{id, ask, choices, since}`. `id`, `ask` and `since` are required |
 | `gate` | no | The experiment that decides, as `<slug>--<short-name>` |
-| `url`, `code`, `channels`, `ideas` | no | Address; code folder; list of channels; list of related idea slugs |
+| `url`, `code`, `channels`, `ideas` | no | Address; code folder, relative to the folder that holds the user's projects; list of channels; list of related idea slugs |
 
 `gate` and `north_star.experiment` must name an experiment file that exists. Without one, use `{measure, target, by}` and no `gate`.
 
@@ -52,7 +52,9 @@ Never write `stage` into `status`.
 
 **Sections, all five, in this order:**
 
-1. `## The promise`: what it is, for whom, why someone would pay. One line starts `Closest rival:` and says why someone would still choose this. If you could not search, that line is `Closest rival: rivals not checked yet`.
+1. `## The promise`: what it is, for whom, why someone would pay. Then two lines:
+   - `Closest rival:` the name, a link, the date you read it, and why someone would still choose this. If you could not search, write `Closest rival: rivals not checked yet`.
+   - `Could earn by:` the best way to earn and why, or "our guess".
 2. `## Roadmap`: one `### Stage name` per stage, each with a `Done when:` line and tick boxes. All ticked means done, the first unfinished stage is now, the rest are later. No percentages, no dates.
 3. `## Decisions`: a table with decision, why, date. A replaced decision stays, marked as replaced.
 4. `## Rules we don't break`
@@ -102,7 +104,10 @@ generated: {by: claude-code/product-plan, at: "2027-01-05T10:00:00Z"}
 You say when you want to eat. Bread Timer says when to start and when to do each step.
 It is for people who bake at the weekend and work the times out on paper today.
 They would pay to stop eating late (our guess).
-Closest rival: Crumb Clock, which counts forward from the start. We count back from dinner.
+
+Closest rival: Crumb Clock (https://crumb-clock.example.com, read 2027-01-05). It counts forward from the start; we count back from dinner.
+
+Could earn by: one small payment to save your own recipes, because bakers reuse them (our guess).
 
 ## Roadmap
 

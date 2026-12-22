@@ -19,7 +19,7 @@ Read the rules on YouTube's own help pages now, and write the date.
 
 - **Rights.** For each story, picture, song, voice and clip: who owns it, what the licence allows, and proof. An old story can be free while a modern translation or drawing of it is not.
 - **Made for kids.** Decide per channel and per video. It is a legal answer about who the video is for, not a choice about reach.
-- **What "made for kids" switches off.** Check the current list: personalised adverts, comments, channel memberships, paid chat messages, end screens and cards, the notification bell. Then remove every way to earn and to reach people in the plan that relies on one of these.
+- **What "made for kids" switches off.** Check the current list on YouTube Help: personalised adverts, comments, channel memberships, paid chat messages, merchandise, end screens and cards, the notification bell. Adverts chosen by the video's content can still run and may earn less. Remove from the plan every way to earn or reach people that relies on something switched off. Sources: https://support.google.com/youtube/answer/9527654 and https://support.google.com/youtube/answer/9713557
 - The current entry rules for earning from adverts, and the rules on repeated or mass-produced content and on labelling AI-made content.
 - Three close channels: format, how often, what their most watched videos share.
 
