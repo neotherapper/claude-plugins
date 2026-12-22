@@ -41,5 +41,5 @@ person build this and keep it true? What should be cut?
 
 - Check each finding. Fix in the plan what is clearly right.
 - Put what cannot be fixed under Risks, or make it an experiment.
-- A finding that would change the promise, who pays or what is built is the user's choice: add it to `waiting_on_owner`. Do not decide it yourself.
+- A finding that would change the promise, who pays or what is built is the user's choice: add it to `waiting_on_owner`, with an `id` that starts with `review-`. Do not decide it yourself.
 - Tell the user in a few lines what changed and what was not accepted.

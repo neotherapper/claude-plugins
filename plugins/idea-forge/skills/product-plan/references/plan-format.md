@@ -53,8 +53,8 @@ Never write `stage` into `status`.
 **Sections, all five, in this order:**
 
 1. `## The promise`: what it is, for whom, why someone would pay. Then two lines:
-   - `Closest rival:` the rival hardest to beat (usually the simplest or cheapest), with a link, the date you read it, and one thing its own page does not offer on your platform, or `No reason yet to choose this`. If you could not search, write `Closest rival: rivals not checked yet`.
-   - `Could earn by:` what people pay for, a first price (our guess, based on the rivals' prices) and when you ask for it. Money with no price: see SKILL.md step 4.
+   - `Closest rival:` the rival hardest to beat (usually the simplest or cheapest), with a link, the date you read it, and one thing its own page does not offer on your platform and this product will, or `No reason yet to choose this`. If you could not search, write `Closest rival: rivals not checked yet`.
+   - `Could earn by:` what people pay for, a first price (our guess, based on the rivals' prices) and when you ask for it. A rival's price used as the base has its link and date; without web search, write "our guess, rivals' prices not checked". Money with no price: see SKILL.md step 4.
 2. `## Roadmap`: one `### Stage name` per stage, each with a `Done when:` line and tick boxes. All ticked means done, the first unfinished stage is now, the rest are later. No percentages, no dates.
 3. `## Decisions`: a table with decision, why, date. A replaced decision stays, marked as replaced. One row holds the goal: where the number comes from and which result makes you stop or change.
 4. `## Rules we don't break`
@@ -105,9 +105,9 @@ You say when you want to eat. Bread Timer says when to start and when to do each
 It is for people who bake at the weekend and work the times out on paper today.
 They would pay to stop eating late (our guess).
 
-Closest rival: Crumb Clock (https://crumb-clock.example.com, read 2027-01-05), free. By its own page it only counts forward from the start; it cannot count back from dinner.
+Closest rival: Crumb Clock (https://crumb-clock.example.com, read 2027-01-05), free. By its own page it only counts forward from the start; its page does not mention counting back from dinner.
 
-Could earn by: 3 EUR once to save your own recipes, asked before we build that (our guess; Proof Alarm asks 3 EUR once, Crumb Clock is free).
+Could earn by: 3 EUR once to save your own recipes, asked before we build that (our guess; Proof Alarm asks 3 EUR once (https://proof-alarm.example.com, read 2027-01-05), Crumb Clock is free).
 
 ## Roadmap
 
@@ -121,7 +121,7 @@ Done when: a baker gets a start time and every step time for one white loaf.
 
 ### First payment
 
-Done when: every baker who came back has been asked to pay 3 EUR once for own recipes.
+Done when: every baker who came back has been asked to pay 3 EUR once for own recipes. If nobody pays, stop or change what is sold.
 
 - [ ] Show what saving your own recipes will do
 - [ ] Ask for the payment before building it, and say openly that it is not there yet
@@ -218,7 +218,7 @@ description: "Rivals, ways to earn and where to find bakers."
 
 ```csv
 name,url,kind,price,price_note,closeness,checked,counts_back,own_recipes,works_offline
-Crumb Clock,https://crumb-clock.example.com,app,0,"free, shows adverts",close,2027-01-05,no,yes,unknown
+Crumb Clock,https://crumb-clock.example.com,app,0,"free, shows adverts",close,2027-01-05,no,no,unknown
 Proof Alarm,https://proof-alarm.example.com,app,3,"one payment, EUR",medium,2027-01-05,part,yes,yes
 Oven Diary,https://oven-diary.example.com,website,0,free,far,2027-01-05,no,no,no
 ```
