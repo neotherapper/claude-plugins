@@ -1,6 +1,6 @@
 ---
 name: product-plan
-description: "Create and keep one plan for each product: an app, a game or a YouTube channel. Use when the user says 'plan this app', 'plan this game', 'plan my channel', 'update the plan for', 'new experiment for', 'close the experiment', 'what needs me', or asks for a product's roadmap, personas, user stories, competitors or ways to earn. Not for judging whether an idea is worth building (use evaluate), finding ideas (use generate), or planning a coding task."
+description: "Create and keep one plan for each product: an app, a game or a YouTube channel. Use when the user says 'plan this app', 'plan this game', 'plan my channel', 'update the plan for', 'new experiment for', 'close the experiment', 'what needs me', or asks what is next for a product, or asks for a product's roadmap, personas, user stories, competitors or ways to earn. Not for judging whether an idea is worth building (use evaluate), finding ideas (use generate), or planning a coding task."
 license: MIT
 metadata:
   version: "0.3.0"
@@ -62,11 +62,11 @@ For "plan this app", "plan this game" or "plan my channel".
 
    Then end your turn. Do not research more, write other files or save.
 7. **After the answer:**
-   - Open the same folder again (`node <checker>/bin/hq.mjs open <slug>`), and put the answers in. Each answered question becomes a row under Decisions and leaves `waiting_on_owner`. Set `generated`. Only if they say they checked the page, add `verified: [{by: human:owner, at: "<now>"}]` to `PLAN.md`, never to files they have not seen.
+   - Open the same folder again (`node <checker>/bin/hq.mjs open <slug>`), and put the answers in. Each answered question becomes a row under Decisions and leaves `waiting_on_owner`. Only if they say they checked the page, add `verified: [{by: human:owner, at: "<time>"}]` to `PLAN.md`, never to files they have not seen. Take that time before your first edit: it is when they checked. Take the time for `generated` after your last edit, so the page shows as changed since the check.
    - Research deeper.
    - Run the three reviews in `references/reviews.md`.
    - Write only the other files that a decision needs (see the file for the kind).
-   - Check, save, and report in a few lines.
+   - Check, save, and report in a few lines. If they checked the page, say in one or two lines which sentences are new.
 
 ## Save
 
@@ -98,12 +98,20 @@ For "update the plan for".
 4. Compare the plan with the code, the results and newer documents.
 5. Correct it in place. No diary and no change log. A replaced decision stays in the table, marked as replaced.
 6. An answered question becomes a row under Decisions and leaves `waiting_on_owner`.
-7. Set `generated`. Set `stale_after` from a known date: the nearest `decide_by`, a deadline the user gave, or 90 days after the oldest rival or fee check. With none of these, leave it out.
+7. Set `generated` after your last edit. A check by the user is dated as in step 7 of "Plan a product". Set `stale_after` from a known date: the nearest `decide_by`, a deadline the user gave, or 90 days after the oldest rival or fee check. With none of these, leave it out.
 8. Check, save, and say what changed.
 
 ## Experiments
 
 For "new experiment for", starting one, or "close the experiment": open `references/experiments.md` and follow it.
+
+## A question about a product
+
+For "what is the next step for X?", "who are X's rivals?" and the like. Change nothing.
+
+Read `ideas/index.md` in the plans copy. Its line gives the stage and the next step: for those, answer from it. For anything else, open that product's `index.md`, then the one file that answers. Do not search other folders or compare work folders.
+
+If the product is not in the list, run `today` (below): it also names plans that are not saved yet. Without settings, read only the folder the user names, or say you cannot tell.
 
 ## What needs me
 
@@ -126,7 +134,7 @@ A folder that `open` did not make cannot be saved. Give the folder. Later, run `
 ## Rules
 
 - A guess is marked "our guess".
-- Every change of content sets `generated`. A page changed after the user's check must not look checked.
+- Every change of content sets `generated`. A page changed after the user's check must not look checked: `generated` is then later than `verified`.
 - A competitor or a fee has a source and a date.
 - Sales and income go only to the numbers folder, never into a plan, a message or a file name.
 - Never write a key or password into a file.

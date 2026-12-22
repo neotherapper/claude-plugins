@@ -25,7 +25,7 @@ The header needs `type`, `title` and `description` (one line, 160 characters at 
 |---|---|
 | `stale_after` | Check again from this day. Take it from a known date (see SKILL.md), never invent one |
 | `generated` | `{by, at}`: who last changed the content. `by` is `claude-code/product-plan` or `codex/product-plan`; `at` is the output of `date -u +%Y-%m-%dT%H:%M:%SZ` |
-| `verified` | `[{by, at}]`: who checked it. `by: human:owner` only after the user says so |
+| `verified` | `[{by, at}]`: who checked it. `by: human:owner` only after the user says so. `at` is when they checked: take it before your first edit, and take `generated.at` after your last one |
 | `status` | `draft`, `stable` or `deprecated`. This is the life of the document, not of the product. With `deprecated`, add `superseded_by` and say so in the first line |
 
 ## PLAN.md
