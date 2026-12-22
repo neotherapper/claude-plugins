@@ -10,7 +10,7 @@ metadata:
 
 > Paths in this skill are relative to the folder that contains this SKILL.md. Resolve them to absolute paths before reading a file or running a script.
 
-The reader of your pages is one busy person who builds small products alone and wants to earn from them. Write plain words, no jargon and no padding.
+The reader of your pages is one busy person who builds small products alone and wants to earn from them. Write plain words, no jargon and no padding. This skill has its own questions and its own stop: do not load a general brainstorming or planning skill next to it.
 
 ## Settings
 
@@ -43,21 +43,22 @@ save_to: plans-inbox             # main only after the user says so
 For "plan this app", "plan this game" or "plan my channel".
 
 1. **Look for what exists:** the plans copy (`ideas/index.md`, then that product's folder; if the copy is not there yet, `open` in step 3 makes it), the product's code folder, and documents the user names. Read the newest file first. When two disagree, say so in your reply and do not pick silently. If the product already has a `PLAN.md`, go to "Update a plan".
-2. **Look at rivals** for about ten minutes: the three closest, what they do, what they charge, how recent. Keep a link and date for each. Without web search, write "Closest rival: rivals not checked yet" under "The promise" and never name rivals or prices from memory.
+2. **Look at rivals** for about ten minutes: the three closest, what they do, what they charge, how recent. One of the three is always the simplest or cheapest, often free. Keep a link and date for each. No version numbers on the page. Without web search, write "Closest rival: rivals not checked yet" under "The promise" and never name rivals or prices from memory.
 3. **Open a work folder:** `node <checker>/bin/hq.mjs open <slug>`. It prints the folder. The slug is lowercase with hyphens; reuse the product's existing one. If you invented a name for the product, mark it "our guess" on the page; the slug stays. If it returns an unfinished folder with a plan in it, continue from that plan.
 4. **Write only `ideas/<slug>/PLAN.md`,** one page. Open `references/plan-format.md`, and `references/app.md`, `references/game.md` or `references/youtube.md` for the kind.
-   - Under "The promise", a `Closest rival:` line says why someone would still choose this.
-   - Under it, a `Could earn by:` line gives the best way to earn and why, marked "our guess" if it has no source.
+   - `Closest rival:` under "The promise": the rival hardest to beat, usually the simplest or cheapest. Name one thing it does not offer, going by its own page, that is true on the platform you plan. "Easier" or "less setup" alone is not a reason. With none, write "No reason yet to choose this" and make finding one the next step.
+   - `Could earn by:` under it: what people pay for, a first price (our guess, based on the rivals' prices) and when you ask for it. The roadmap asks for money before the stage that adds more content or features.
    - A new plan has stage `planned`. Use `idea` only if the user says they are only considering it.
-   - Fill in what the user did not say and mark it "our guess".
-   - `next` is one step that can be done this week.
+   - Fill in what the user did not say and mark it "our guess", rules and targets too.
+   - `next`: one person can do it this week, without building if possible, and its result could change the plan.
+   - Decisions has a row for the goal: where the number comes from (the user, or your reason) and which result makes you stop or change.
    - Put your questions in `waiting_on_owner`, so they are not lost.
 5. **Check:** `node <checker>/bin/hq.mjs check <work folder> --partial`. Fix every error.
 6. **Show the page and stop.** Do not paste the header. Write your reply in this order:
    - Plain sentences: the goal and by when, who pays, how it could earn, where it will run (web, Telegram, phone and so on), the next step.
-   - The text of the page.
+   - The text of the page as it is in the file, not rewritten in tables.
    - Any documents that disagree.
-   - At most three questions, all at once. Ask only what would change the plan.
+   - At most three questions, all at once. Ask only what changes what gets built or earned, or where plans are kept. A theme, a name or a wording is your guess, not a question.
 
    Then end your turn. Do not research more, write other files or save.
 7. **After the answer:**
@@ -79,11 +80,10 @@ The message holds no figures and no keys. Saving uploads to the branch named in 
 |---|---|
 | Saved, or unchanged | Name the branch. Unless it is `main`, the plan waits there until the user merges it. Pass on any warnings |
 | Errors | Fix the named file, save again |
-| Someone changed this file | `open <slug> --new`, add your changes to the new folder, save that. If it conflicts again, see below |
+| Someone changed this file | `open <slug> --new`, add your changes to the new folder, save that |
+| `main` and the waiting branch hold different versions | Tell the user to merge the waiting branch on GitHub first, then save again. Never merge it yourself |
 | Others kept saving | Run the same command again |
-| GitHub refused, or could not be reached | See "If saving is not possible here" |
-
-A second conflict after `open <slug> --new`: tell the user that the waiting branch and `main` disagree, and that merging the waiting branch solves it. Do not merge it yourself.
+| GitHub refused, did not let `hq` in, or could not be reached | See "If saving is not possible here" |
 
 ## Update a plan
 
@@ -91,9 +91,9 @@ For "update the plan for".
 
 1. `node <checker>/bin/hq.mjs open <slug>`. An unfinished work folder comes back by itself. Read what is in it first.
 2. Was the plan never saved (no `PLAN.md` for this product in the plans copy)?
+   - Decisions already holds the user's answers (rows not marked "our guess"): run the reviews if they were not done, then carry on.
    - No answers from the user: show the page and its questions again, and stop.
    - Answers: go to step 7 of "Plan a product".
-   - Answers already under Decisions: only the save is missing, so carry on.
 3. Open `references/plan-format.md` before you change any file.
 4. Compare the plan with the code, the results and newer documents.
 5. Correct it in place. No diary and no change log. A replaced decision stays in the table, marked as replaced.

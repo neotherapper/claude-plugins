@@ -9,7 +9,7 @@ Open this when `kind` is `game`. A game needs `genre` in its header.
 | `PLAN.md` | Always, first and alone |
 | `design.md` | Before building the core loop, and whenever it changes |
 | `USERS.md` | Before designing screens and the first minute |
-| `MARKET.md`, `data/competitors.csv` | Before a price, an advert deal or a store page |
+| `MARKET.md`, `data/competitors.csv` | Before a price is fixed, an advert deal or a store page |
 | `experiments/…` | First one: do players start a second round by themselves? |
 
 `design.md` has the header `type: Design`, `title`, `description`, and covers: core loop; genre and what its players expect; session length; what makes it ours; difficulty; art direction; test kit.
@@ -25,6 +25,7 @@ Choose on the first page and write the choice under Decisions, marked "our guess
 ## Research
 
 - The three closest games: core loop, price, platform, last update, and what players complain about.
+- The simplest or free alternative counts as a rival.
 - The conventions below, checked against those games. Break one on purpose or not at all.
 - The rules and fees of the portal or store, on its own pages, with the date.
 
@@ -48,6 +49,7 @@ Put only the tests for this genre in `design.md`. A puzzle has no battle test.
 ## Usual mistakes
 
 - Content, menus and progression before one round is fun.
+- Building online play first. In the first stage, test the core idea with what exists already: paper, an existing game or one shared screen.
 - Multiplayer in the first version that nobody asked for: online play needs players at once, servers and moderation. If the user asked for it, keep it and ask: same device or online?
 - Planning art that one person cannot make or buy in a consistent style.
 - Testing only with its maker, who already knows the rules.

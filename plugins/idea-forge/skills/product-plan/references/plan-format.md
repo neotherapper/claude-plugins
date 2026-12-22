@@ -53,10 +53,10 @@ Never write `stage` into `status`.
 **Sections, all five, in this order:**
 
 1. `## The promise`: what it is, for whom, why someone would pay. Then two lines:
-   - `Closest rival:` the name, a link, the date you read it, and why someone would still choose this. If you could not search, write `Closest rival: rivals not checked yet`.
-   - `Could earn by:` the best way to earn and why, marked "our guess" if it has no source.
+   - `Closest rival:` the rival hardest to beat (usually the simplest or cheapest), with a link, the date you read it, and one thing its own page does not offer on your platform, or `No reason yet to choose this`. If you could not search, write `Closest rival: rivals not checked yet`.
+   - `Could earn by:` what people pay for, a first price (our guess, based on the rivals' prices) and when you ask for it.
 2. `## Roadmap`: one `### Stage name` per stage, each with a `Done when:` line and tick boxes. All ticked means done, the first unfinished stage is now, the rest are later. No percentages, no dates.
-3. `## Decisions`: a table with decision, why, date. A replaced decision stays, marked as replaced.
+3. `## Decisions`: a table with decision, why, date. A replaced decision stays, marked as replaced. One row holds the goal: where the number comes from and which result makes you stop or change.
 4. `## Rules we don't break`
 5. `## Risks`: what could stop it, and what we do about it.
 
@@ -90,9 +90,9 @@ who_pays: "Weekend bakers who bake for a meal at a set time (our guess)"
 north_star: {measure: "bakers who use it on two weekends", target: 25, by: "2027-04-30"}
 next: "Ask five weekend bakers to show how they time a bake"
 waiting_on_owner:
-  - id: price-shape
-    ask: "Should we try one small payment, or keep it free at first?"
-    choices: ["One payment", "Free at first"]
+  - id: paid-part
+    ask: "Which part should people pay for: own recipes or step reminders?"
+    choices: ["Own recipes", "Step reminders"]
     since: "2027-01-05"
 channels: [baking-forums]
 stale_after: "2027-04-05"
@@ -105,9 +105,9 @@ You say when you want to eat. Bread Timer says when to start and when to do each
 It is for people who bake at the weekend and work the times out on paper today.
 They would pay to stop eating late (our guess).
 
-Closest rival: Crumb Clock (https://crumb-clock.example.com, read 2027-01-05). It counts forward from the start; we count back from dinner.
+Closest rival: Crumb Clock (https://crumb-clock.example.com, read 2027-01-05), free. By its own page it only counts forward from the start; it cannot count back from dinner.
 
-Could earn by: one small payment to save your own recipes, because bakers reuse them (our guess).
+Could earn by: 3 EUR once to save your own recipes, asked before we build that (our guess; Proof Alarm asks 3 EUR once, Crumb Clock is free).
 
 ## Roadmap
 
@@ -118,6 +118,13 @@ Done when: a baker gets a start time and every step time for one white loaf.
 - [ ] Ask five weekend bakers how they time a bake
 - [ ] Draw the one screen
 - [ ] Build it for the web
+
+### First payment
+
+Done when: every baker who came back has been asked to pay 3 EUR once for own recipes.
+
+- [ ] Show what saving your own recipes will do
+- [ ] Ask for the payment before building it
 
 ### Own recipes
 
@@ -131,11 +138,12 @@ Done when: a baker saves their own steps and uses them the next weekend.
 | Decision | Why | Date |
 |---|---|---|
 | Web first (our guess) | A link is the quickest way to try it | 2027-01-05 |
+| Goal: 25 bakers use it on two weekends by 30 April (our guess) | One person can reach about five bakers in each of five baking groups. Fewer than 10 means stop or change | 2027-01-05 |
 
 ## Rules we don't break
 
-- No account needed to get a start time.
-- The times work without a connection.
+- No account needed to get a start time (our guess).
+- The times work without a connection (our guess).
 
 ## Risks
 
@@ -186,8 +194,8 @@ description: "Rivals, ways to earn and where to find bakers."
 
 ## Ways to earn
 
-1. One payment to save your own recipes (our guess).
-2. Nothing else until people come back.
+1. 3 EUR once to save your own recipes (our guess).
+2. Nothing else until someone has paid.
 
 ## Channels
 

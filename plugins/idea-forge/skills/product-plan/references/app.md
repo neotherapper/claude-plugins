@@ -8,7 +8,7 @@ Open this when `kind` is `app`: tools, sites, bots and services.
 |---|---|
 | `PLAN.md` | Always, first and alone |
 | `USERS.md` | Before any screen is designed |
-| `MARKET.md`, `data/competitors.csv` | Before a price is set or before launch |
+| `MARKET.md`, `data/competitors.csv` | Before a price is fixed or before launch |
 | `experiments/…` | For each guess that would sink the product if wrong |
 
 ## What to build it with
@@ -26,6 +26,7 @@ No store or search brings them. Name the place where they are and the message yo
 
 ## Research
 
+- The simplest or free alternative counts as a rival.
 - What people do today instead, including paper, a spreadsheet or nothing.
 - The closest rivals: what they do, what they charge and how that is billed, when they last changed.
 - Complaints in rival reviews and in forums, with the link and date.
