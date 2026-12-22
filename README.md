@@ -22,7 +22,7 @@ for the full settings/files matrix.
 | [**reframe**](plugins/reframe/) | Turn any live site into a purpose-driven redesign brief for Claude Design. |
 | [**namesmith**](plugins/namesmith/) | Find the right name for your project — brand interview, AI generation across 8 archetypes, live domain availability + pricing (Cloudflare / Porkbun). |
 | [**draftloom**](plugins/draftloom/) | AI-powered blog post drafting. Write in your voice, optimised for virality. |
-| [**idea-forge**](plugins/idea-forge/) | Two-stage business idea pipeline: surface opportunity gaps and evaluate viability. |
+| [**idea-forge**](plugins/idea-forge/) | Business idea pipeline and product plans: surface opportunity gaps, evaluate viability, and keep one plan for each product. |
 | [**paidagogos**](plugins/paidagogos/) | Structured AI-powered lessons for any topic, rendered in a local visual browser UI. |
 | [**visual-kit**](plugins/visual-kit/) | Shared local visual rendering for the plugins above — the `vk-*` component library, HTTP server, and SurfaceSpec JSON contract. |
 | [**game-development**](plugins/game-development/) | Research existing games, plan playable milestones and releases, test demand and promote games, review codebase boundaries, diagnose performance, improve rendering and UI, and verify gameplay through real input and replays. |
@@ -131,7 +131,7 @@ symlink farms expose every skill in place.
 | reframe | `site-redesign` |
 | namesmith | `site-naming` |
 | draftloom | `draft`, `eval`, `setup` |
-| idea-forge | `generate`, `evaluate` |
+| idea-forge | `generate`, `evaluate`, `product-plan` |
 | paidagogos | `paidagogos`, `paidagogos-micro`, `paidagogos-path` |
 | visual-kit | no skills — a shared renderer used by paidagogos; Claude Code plugin only |
 
@@ -146,6 +146,7 @@ Skill text uses paths relative to that folder, so the copy works without the res
 | namesmith, aegis, reframe, idea-forge (`generate`, `evaluate`) | works | nothing |
 | draftloom `draft`, `setup` | works | nothing; `draft` carries the agent prompts (non-Claude harnesses run them as subagents or inline) |
 | draftloom `eval` | works with `draft` | `draft` installed alongside (it holds the scoring rubric and the agent prompts) |
+| idea-forge `product-plan` | partial | the plan itself works; checking, locking and saving need the separate `hq` script named in its settings |
 | beacon `site-recon` | works | nothing; version reads `unversioned` outside a plugin install |
 | beacon `site-intel`, `site-fleet` | works with `site-recon` | `site-recon` installed alongside (tech packs, templates, shared scripts) |
 | paidagogos `paidagogos-micro` | works | `visual-kit` for rendered lessons; falls back to Markdown in chat |

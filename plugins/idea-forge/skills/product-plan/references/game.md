@@ -1,0 +1,47 @@
+# Games
+
+Open this when `kind` is `game`. A game needs `genre` in its header.
+
+## Files, and when
+
+| File | When |
+|---|---|
+| `PLAN.md` | Always, first and alone |
+| `design.md` | Before building the core loop, and whenever it changes |
+| `USERS.md` | Before designing screens and the first minute |
+| `MARKET.md`, `data/competitors.csv` | Before a price, an advert deal or a store page |
+| `experiments/…` | First one: do players start a second round by themselves? |
+
+`design.md` has the header `type: Design`, `title`, `description`, and covers: core loop; genre and what its players expect; session length; what makes it ours; difficulty; art direction; test kit.
+
+## Research
+
+- The three closest games: core loop, price, platform, last update, and what players complain about.
+- The conventions below, checked against those games. Break one on purpose or not at all.
+- The rules and fees of the portal or store, on its own pages, with the date.
+
+## Conventions and test kit, by genre
+
+Put only the tests for this genre in `design.md`. A puzzle has no battle test.
+
+| `genre` | Players expect | Test kit |
+|---|---|---|
+| `tower-defence` | See the path before placing; sell or upgrade; wave preview; speed control | No single tower wins every wave; each wave has an answer the player can afford; a loss shows what leaked |
+| `strategy` | Readable unit roles and counters; a choice that matters each minute | No dominant opening; computer opponent at each difficulty; full match length |
+| `action` | Instant response to input; fair, visible danger; fast restart | Frame rate on the weakest target device; time from death to play; each control on touch and keys |
+| `survival` | Rising pressure; scarce resources; a run that tells a story | Survival time of a new and a practised player; no safe spot that lasts forever; resources cannot lock the run |
+| `management` | Clear cause and effect; numbers that can be inspected; save and resume | Long run with no runaway money or dead end; every warning has an action |
+| `tactics-rpg` | Turn order and odds shown before acting; party growth | Each fight winnable with the expected party; no useless class; save survives an update |
+| `puzzle` | One rule learned at a time; undo; no time pressure unless chosen | Every level solved; daily puzzle has one answer; hint never breaks the solve |
+| `card` | Readable card text; short turns; some luck, visibly | Many simulated matches for a card or side that always wins |
+| `casual` | Play in seconds without reading; short rounds | First-time player succeeds in the first round; works one-handed on a phone |
+| `story` | Choices that are remembered; save anywhere; skip read text | Every branch reaches an end; no lost flag; text fits on the smallest screen |
+
+## Usual mistakes
+
+- Content, menus and progression before one round is fun.
+- Multiplayer in the first version: it needs players online at once, servers and moderation.
+- Planning art that one person cannot make or buy in a consistent style.
+- Testing only with its maker, who already knows the rules.
+- Phone as a target, never tried on a real phone.
+- No plan for the first hundred players.

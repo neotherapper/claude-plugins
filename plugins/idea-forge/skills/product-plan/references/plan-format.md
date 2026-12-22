@@ -1,0 +1,211 @@
+# Plan files: fields, sections and one example
+
+Open this before you write or change `PLAN.md`, `USERS.md`, `MARKET.md` or `competitors.csv`.
+
+## Where the files sit
+
+Inside the work folder:
+
+```text
+ideas/<slug>/PLAN.md
+ideas/<slug>/USERS.md
+ideas/<slug>/MARKET.md
+ideas/<slug>/data/competitors.csv
+ideas/<slug>/research/
+experiments/<slug>--<short-name>.md
+```
+
+`<slug>` is the product's permanent ID: lowercase letters, digits and single hyphens. Keep the one it already has. Never write or edit an `index.md`: the script makes the lists.
+
+## Every Markdown file
+
+The header needs `type`, `title` and `description` (one line, 160 characters at most). Put quotes around dates and around any value that contains `: `.
+
+| Optional field | Meaning |
+|---|---|
+| `stale_after` | Check again from this day. Take it from a known date (see SKILL.md), never invent one |
+| `generated` | `{by, at}`: who last changed the content. `by` is `claude-code/product-plan` or `codex/product-plan`; `at` is the output of `date -u +%Y-%m-%dT%H:%M:%SZ` |
+| `verified` | `[{by, at}]`: who checked it. `by: human:owner` only after the user says so |
+| `status` | `draft`, `stable` or `deprecated`. This is the life of the document, not of the product. With `deprecated`, add `superseded_by` and say so in the first line |
+
+## PLAN.md
+
+`type: Plan`. Keep it to one page: about 60 lines, never over 200.
+
+| Field | Required | Allowed values |
+|---|---|---|
+| `kind` | yes | `app`, `game`, `youtube` |
+| `platform` | yes | `{built: [...], planned: [...]}`, both lists, from `web`, `installable-web`, `telegram-bot`, `telegram-mini-app`, `iphone`, `android`, `desktop`, `steam`, `itch`, `youtube`, `other` |
+| `stage` | yes | `idea`, `planned`, `building`, `live`, `parked`, `stopped` |
+| `who_pays` | yes | One line: who pays, or who the money comes from |
+| `north_star` | from `planned` on | `{measure, target, by}`, or `{experiment: <slug>--<short-name>}` |
+| `genre` | games | `tower-defence`, `strategy`, `action`, `survival`, `management`, `tactics-rpg`, `puzzle`, `card`, `casual`, `story` |
+| `subgenre`, `parent` | no | Free text for the finer genre; the launcher the game sits in |
+| `next` | no, but always fill it | One step that can be done this week |
+| `waiting_on_owner` | no | A list of `{id, ask, choices, since}`. `id`, `ask` and `since` are required |
+| `gate` | no | The experiment that decides, as `<slug>--<short-name>` |
+| `url`, `code`, `channels`, `ideas` | no | Address; code folder; list of channels; list of related idea slugs |
+
+`gate` and `north_star.experiment` must name an experiment file that exists. Without one, use `{measure, target, by}` and no `gate`.
+
+Never write `stage` into `status`.
+
+**Sections, all five, in this order:**
+
+1. `## The promise`: what it is, for whom, why someone would pay. One line starts `Closest rival:` and says why someone would still choose this. If you could not search, that line is `Closest rival: rivals not checked yet`.
+2. `## Roadmap`: one `### Stage name` per stage, each with a `Done when:` line and tick boxes. All ticked means done, the first unfinished stage is now, the rest are later. No percentages, no dates.
+3. `## Decisions`: a table with decision, why, date. A replaced decision stays, marked as replaced.
+4. `## Rules we don't break`
+5. `## Risks`: what could stop it, and what we do about it.
+
+## USERS.md
+
+`type: Users`. Sections: `## People` (one `###` per person with `Wants`, `Stopped by`, `Find them`, `Based on`), `## Journey`, `## Stories` (a table). `Based on` names the evidence, or says `our guess`. In the table, `When` is `now`, `next` or `later`; `State` is `done`, `building` or `not started`. A journey step with no story shows as a gap, which is fine.
+
+## MARKET.md
+
+`type: Market`. Sections: `## Ways to earn` (best first), `## Channels`, `## Complaints we can answer`, `## How people find us`, `## What we must not claim`. Every price, fee and rival fact has a source and the date it was checked.
+
+## data/competitors.csv
+
+The first seven columns are `name,url,kind,price,price_note,closeness,checked`, then one column per feature. A feature cell is `yes`, `part`, `no` or `unknown`. `url` is the source and `checked` is the day you read it; no row without a date. Use `close`, `medium` or `far` for `closeness`. Put quotes around a cell that holds a comma.
+
+## Example: Bread Timer
+
+Bread Timer, its rivals, prices and dates are all invented. Copy the shape only. Never copy a fact, name, number or price from here into a real plan.
+
+`ideas/bread-timer/PLAN.md`
+
+```markdown
+---
+type: Plan
+title: Bread Timer
+description: "Tells home bakers when to start so the bread is ready for dinner."
+kind: app
+platform: {built: [], planned: [web]}
+stage: planned
+who_pays: "Weekend bakers who bake for a meal at a set time (our guess)"
+north_star: {measure: "bakers who use it on two weekends", target: 25, by: "2027-04-30"}
+next: "Ask five weekend bakers to show how they time a bake"
+waiting_on_owner:
+  - id: price-shape
+    ask: "Should we try one small payment, or keep it free at first?"
+    choices: ["One payment", "Free at first"]
+    since: "2027-01-05"
+channels: [baking-forums]
+stale_after: "2027-04-05"
+generated: {by: claude-code/product-plan, at: "2027-01-05T10:00:00Z"}
+---
+
+## The promise
+
+You say when you want to eat. Bread Timer says when to start and when to do each step.
+It is for people who bake at the weekend and work the times out on paper today.
+They would pay to stop eating late (our guess).
+Closest rival: Crumb Clock, which counts forward from the start. We count back from dinner.
+
+## Roadmap
+
+### One recipe
+
+Done when: a baker gets a start time and every step time for one white loaf.
+
+- [ ] Ask five weekend bakers how they time a bake
+- [ ] Draw the one screen
+- [ ] Build it for the web
+
+### Own recipes
+
+Done when: a baker saves their own steps and uses them the next weekend.
+
+- [ ] Add and edit steps
+- [ ] Remind at each step
+
+## Decisions
+
+| Decision | Why | Date |
+|---|---|---|
+| Web first (our guess) | A link is the quickest way to try it | 2027-01-05 |
+
+## Rules we don't break
+
+- No account needed to get a start time.
+- The times work without a connection.
+
+## Risks
+
+| What could stop it | What we do |
+|---|---|
+| Paper is good enough | Ask bakers before building |
+| A warm kitchen makes the times wrong | Say the times are a guide and let the baker move a step |
+```
+
+`ideas/bread-timer/USERS.md`
+
+```markdown
+---
+type: Users
+title: Bread Timer people
+description: "Who bakes, what they want and what stops them."
+---
+
+## People
+
+### The Saturday baker
+
+- Wants: bread on the table at seven
+- Stopped by: adding up hours backwards and getting it wrong
+- Find them: home baking forums
+- Based on: our guess
+
+## Journey
+
+Arrives > First value > Comes back > Pays
+
+## Stories
+
+| Step | Story | When | State | Done when |
+|---|---|---|---|---|
+| First value | See when to start | now | not started | A start time shows without sign-in |
+| Comes back | Reuse last weekend's recipe | next | not started | The last recipe opens first |
+```
+
+`ideas/bread-timer/MARKET.md`
+
+```markdown
+---
+type: Market
+title: Bread Timer market
+description: "Rivals, ways to earn and where to find bakers."
+---
+
+## Ways to earn
+
+1. One payment to save your own recipes (our guess).
+2. Nothing else until people come back.
+
+## Channels
+
+- Home baking forums, where the rules allow a link (our guess).
+
+## Complaints we can answer
+
+- "It counts from the start, but I care when we eat." Invented review of Crumb Clock, https://crumb-clock.example.com/reviews, read 2027-01-05.
+
+## How people find us
+
+- A search for when to start bread for dinner (our guess).
+
+## What we must not claim
+
+- That the bread will be ready at an exact minute.
+```
+
+`ideas/bread-timer/data/competitors.csv`
+
+```csv
+name,url,kind,price,price_note,closeness,checked,counts_back,own_recipes,works_offline
+Crumb Clock,https://crumb-clock.example.com,app,0,"free, shows adverts",close,2027-01-05,no,yes,unknown
+Proof Alarm,https://proof-alarm.example.com,app,3,"one payment, EUR",medium,2027-01-05,part,yes,yes
+Oven Diary,https://oven-diary.example.com,website,0,free,far,2027-01-05,no,no,no
+```
