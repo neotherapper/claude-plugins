@@ -56,7 +56,7 @@ Never write `stage` into `status`.
    - `Closest rival:` the rival hardest to beat (usually the simplest or cheapest), with a link, the date you read it, and one thing its own page does not offer on your platform and this product will, or `No reason yet to choose this`. If you could not search, write `Closest rival: rivals not checked yet`.
    - `Could earn by:` what people pay for, a first price (our guess, based on the rivals' prices) and when you ask for it. A rival's price used as the base has its link and date; without web search, write "our guess, rivals' prices not checked". Money with no price: see SKILL.md step 4.
 2. `## Roadmap`: one `### Stage name` per stage, each with a `Done when:` line and tick boxes. All ticked means done, the first unfinished stage is now, the rest are later. No percentages, no dates.
-3. `## Decisions`: a table with decision, why, date. A replaced decision stays, marked as replaced. One row holds the goal: where the number comes from and which result makes you stop or change.
+3. `## Decisions`: a table with decision, why, date. A replaced decision stays, marked as replaced. One row holds the goal: where the number comes from, which result makes you stop or change, and what reaching it would earn, from the price and the target, or "earns nothing yet".
 4. `## Rules we don't break`
 5. `## Risks`: what could stop it, and what we do about it.
 
@@ -115,7 +115,7 @@ Could earn by: 3 EUR once to save your own recipes, asked before we build that (
 
 Done when: a baker gets a start time and every step time for one white loaf.
 
-- [ ] Ask five weekend bakers how they time a bake
+- [ ] Ask five weekend bakers how they time a bake; if four of five are happy with paper, stop
 - [ ] Draw the one screen
 - [ ] Build it for the web
 
@@ -124,7 +124,7 @@ Done when: a baker gets a start time and every step time for one white loaf.
 Done when: every baker who came back has been asked to pay 3 EUR once for own recipes. If nobody pays, stop or change what is sold.
 
 - [ ] Show what saving your own recipes will do
-- [ ] Ask for the payment before building it, and say openly that it is not there yet
+- [ ] Ask for the payment before building it, and say openly that it is not there yet, and refund them if it does not come
 
 ### Own recipes
 
@@ -138,7 +138,7 @@ Done when: a baker saves their own steps and uses them the next weekend.
 | Decision | Why | Date |
 |---|---|---|
 | Web first (our guess) | A link is the quickest way to try it | 2027-01-05 |
-| Goal: 25 bakers use it on two weekends by 30 April (our guess) | One person can reach about five bakers in each of five baking groups. Fewer than 10 means stop or change | 2027-01-05 |
+| Goal: 25 bakers use it on two weekends by 30 April (our guess) | One person can reach about five bakers in each of five baking groups. Fewer than 10 means stop or change. 25 bakers at 3 EUR each is 75 EUR at most: it shows interest, it is no income yet | 2027-01-05 |
 
 ## Rules we don't break
 

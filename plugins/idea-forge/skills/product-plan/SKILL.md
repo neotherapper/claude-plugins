@@ -50,8 +50,8 @@ For "plan this app", "plan this game" or "plan my channel".
    - `Could earn by:` under it: what people pay for, a first price (our guess, based on the rivals' prices) and when you ask for it. A rival's price used as that base has its link and date on the page. Without web search, write "our guess, rivals' prices not checked". The roadmap asks for money before the stage that adds more content or features; this does not apply to adverts and payouts. If you ask for money before something is built, the page says to tell people openly that it is not there yet, and to refund them if it does not come. Money with no price (adverts, a platform's payout, affiliate): name instead the first level or rule that unlocks it, with its source and date, or "not checked yet".
    - A new plan has stage `planned`. Use `idea` only if the user says they are only considering it.
    - Fill in what the user did not say and mark it "our guess", rules and targets too.
-   - `next`: one person can do it this week, without building if possible, and its result could change the plan.
-   - Decisions has a row for the goal: where the number comes from (the user, or your reason) and which result makes you stop or change.
+   - `next`: one person can do it this week, without building if possible, and its result could change the plan. The first roadmap stage names the result of this step that means stop.
+   - Decisions has a row for the goal: where the number comes from (the user, or your reason) and which result makes you stop or change. It also says what reaching the goal would earn, from the price and the target, or "earns nothing yet".
    - Put your questions in `waiting_on_owner`, so they are not lost.
 5. **Check:** `node <checker>/bin/hq.mjs check <work folder> --partial`. Fix every error.
 6. **Show the page and stop.** Do not paste the header. Write your reply in this order:
