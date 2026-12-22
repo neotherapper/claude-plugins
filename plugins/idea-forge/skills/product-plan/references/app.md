@@ -22,7 +22,7 @@ Choose on the first page and write the choice under Decisions, marked "our guess
 
 ## The first ten users
 
-No store or search brings them. Name the place where they are and the message you will post or send there. Put both in the plan.
+No store or search brings them. Name the place where they are and the message you will post or send there. Put both as a step in the first roadmap stage.
 
 ## Research
 

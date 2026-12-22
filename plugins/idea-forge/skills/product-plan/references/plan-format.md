@@ -54,7 +54,7 @@ Never write `stage` into `status`.
 
 1. `## The promise`: what it is, for whom, why someone would pay. Then two lines:
    - `Closest rival:` the name, a link, the date you read it, and why someone would still choose this. If you could not search, write `Closest rival: rivals not checked yet`.
-   - `Could earn by:` the best way to earn and why, or "our guess".
+   - `Could earn by:` the best way to earn and why, marked "our guess" if it has no source.
 2. `## Roadmap`: one `### Stage name` per stage, each with a `Done when:` line and tick boxes. All ticked means done, the first unfinished stage is now, the rest are later. No percentages, no dates.
 3. `## Decisions`: a table with decision, why, date. A replaced decision stays, marked as replaced.
 4. `## Rules we don't break`

@@ -47,14 +47,14 @@ For "plan this app", "plan this game" or "plan my channel".
 3. **Open a work folder:** `node <checker>/bin/hq.mjs open <slug>`. It prints the folder. The slug is lowercase with hyphens; reuse the product's existing one. If you invented a name for the product, mark it "our guess" on the page; the slug stays. If it returns an unfinished folder with a plan in it, continue from that plan.
 4. **Write only `ideas/<slug>/PLAN.md`,** one page. Open `references/plan-format.md`, and `references/app.md`, `references/game.md` or `references/youtube.md` for the kind.
    - Under "The promise", a `Closest rival:` line says why someone would still choose this.
-   - Under it, a `Could earn by:` line gives the best way to earn and why, or "our guess".
+   - Under it, a `Could earn by:` line gives the best way to earn and why, marked "our guess" if it has no source.
    - A new plan has stage `planned`. Use `idea` only if the user says they are only considering it.
    - Fill in what the user did not say and mark it "our guess".
    - `next` is one step that can be done this week.
    - Put your questions in `waiting_on_owner`, so they are not lost.
 5. **Check:** `node <checker>/bin/hq.mjs check <work folder> --partial`. Fix every error.
 6. **Show the page and stop.** Do not paste the header. Write your reply in this order:
-   - Plain sentences: the goal and by when, who pays, how it could earn, the next step.
+   - Plain sentences: the goal and by when, who pays, how it could earn, where it will run (web, Telegram, phone and so on), the next step.
    - The text of the page.
    - Any documents that disagree.
    - At most three questions, all at once. Ask only what would change the plan.
@@ -90,7 +90,10 @@ A second conflict after `open <slug> --new`: tell the user that the waiting bran
 For "update the plan for".
 
 1. `node <checker>/bin/hq.mjs open <slug>`. An unfinished work folder comes back by itself. Read what is in it first.
-2. If `waiting_on_owner` still holds your first questions, the plan was never answered or reviewed. Go to step 7 of "Plan a product" instead of saving.
+2. Was the plan never saved (no `PLAN.md` for this product in the plans copy)?
+   - No answers from the user: show the page and its questions again, and stop.
+   - Answers: go to step 7 of "Plan a product".
+   - Answers already under Decisions: only the save is missing, so carry on.
 3. Open `references/plan-format.md` before you change any file.
 4. Compare the plan with the code, the results and newer documents.
 5. Correct it in place. No diary and no change log. A replaced decision stays in the table, marked as replaced.
@@ -107,6 +110,8 @@ For "new experiment for", starting one, or "close the experiment": open `referen
 Run `node <checker>/bin/hq.mjs today` and answer from its output, without opening other files. Say the date of the copy if it gives one.
 
 If it reports an error, say so and what to do. Never answer "nothing" from an error, from empty output or from a script that did not run. Without settings, say you cannot tell.
+
+When the user answers one of the listed questions, continue with "Update a plan" for that product.
 
 ## If saving is not possible here
 

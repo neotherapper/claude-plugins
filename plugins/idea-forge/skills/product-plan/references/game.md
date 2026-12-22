@@ -14,6 +14,14 @@ Open this when `kind` is `game`. A game needs `genre` in its header.
 
 `design.md` has the header `type: Design`, `title`, `description`, and covers: core loop; genre and what its players expect; session length; what makes it ours; difficulty; art direction; test kit.
 
+## What to build it with
+
+Choose on the first page and write the choice under Decisions, marked "our guess" until the user agrees. Look at:
+
+- What the maker already uses in other games.
+- Whether it must run in a browser or on a phone.
+- What the chosen store or portal forbids.
+
 ## Research
 
 - The three closest games: core loop, price, platform, last update, and what players complain about.

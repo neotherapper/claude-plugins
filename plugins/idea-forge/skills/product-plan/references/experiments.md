@@ -90,7 +90,7 @@ Never locked: close it as `seen` and say so. `seen` needs a `result`; if nothing
 
 A result is a count of a total with a date: `result: {count: 3, of: 12, at: "2027-02-14"}`. Say "3 of 12", never only "25%", and never "proven".
 
-0 of n does not mean never. From about 30 people on, a rough rule is that it still allows about 3 in n: 0 of 30 allows about 1 in 10. With fewer people, say only "too few to tell".
+0 of n does not mean never. From about 30 people on, a rough rule is that it still allows about 3 in n: 0 of 30 allows about 1 in 10. With fewer people, say only "too few to tell". The written rule still decides the state.
 
 **Sales and money are private.** When the count is of buyers, payments, sales or income, write `result: private` in the file. Put the figure only in the numbers folder, in `<slug>.yaml`, under the experiment's short name:
 
