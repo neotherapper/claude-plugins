@@ -6,7 +6,7 @@ An experiment is one small file: `experiments/<slug>--<short-name>.md`. The file
 
 ## Where to work
 
-Work in a work folder: `node <checker>/bin/hq.mjs open <slug>` (`<checker>` and the settings are explained in SKILL.md; `<slug>` may be `all-sites`, `games` or `youtube`). If the product's draft was never answered, first do step 2 of "Update a plan" in SKILL.md. After any change, run `node <checker>/bin/hq.mjs check <work folder> --partial`, then save as SKILL.md says. Without settings or the script, follow SKILL.md "Settings".
+Work in a work folder: `node <checker>/bin/hq.mjs open <slug>` (`<checker>` and the settings are explained in SKILL.md; `<slug>` may be `all-sites`, `games` or `youtube`). Read what is in the folder first; if it changed a short while ago and not by you, ask the user or take a separate folder with `open <slug> --new`. If the product's draft was never answered, first do step 2 of "Update a plan" in SKILL.md. After any change, run `node <checker>/bin/hq.mjs check <work folder> --partial`, then save as SKILL.md says. Without settings or the script, follow SKILL.md "Settings".
 
 ## The seven states
 

@@ -50,10 +50,10 @@ For "plan this app", "plan this game" or "plan my channel".
    - `Could earn by:` under it: what people pay for, a first price (our guess, based on the rivals' prices) and when you ask for it. A rival's price used as that base has its link and date on the page. Without web search, write "our guess, rivals' prices not checked". The roadmap asks for money before the stage that adds more content or features; this does not apply to adverts and payouts. If you ask for money before something is built, the page says to tell people openly that it is not there yet, and to refund them if it does not come. Money with no price (adverts, a platform's payout, affiliate): name instead the first level or rule that unlocks it, with its source and date, or "not checked yet".
    - A new plan has stage `planned`. Use `idea` only if the user says they are only considering it.
    - Fill in what the user did not say and mark it "our guess", rules and targets too.
-   - `next`: one person can do it this week, without building if possible, and its result could change the plan. The first roadmap stage names the result of this step that means stop.
+   - `next`: one person can do it this week, without building if possible, and its result could change the plan. The first roadmap stage names the result of this step that means stop, as a target in the present tense: "if 0 of 20 visitors pay, stop".
    - Decisions has a row for the goal: where the number comes from (the user, or your reason) and which result makes you stop or change. It also says what reaching the goal would earn, from the price and the target, or "earns nothing yet".
    - Put your questions in `waiting_on_owner`, so they are not lost.
-5. **Check:** `node <checker>/bin/hq.mjs check <work folder> --partial`. Fix every error.
+5. **Check:** `node <checker>/bin/hq.mjs check <work folder> --partial`. Fix every error in your files. Report an error or warning in a file you did not change; do not edit that file.
 6. **Show the page and stop.** Do not paste the header. Write your reply in this order:
    - Plain sentences: the goal and by when, who pays, how it could earn, where it will run (web, Telegram, phone and so on), the next step.
    - Paste the text of the page from the file, unchanged.
@@ -78,28 +78,28 @@ The message holds no figures and no keys. Saving uploads to the branch named in 
 
 | It says | Do |
 |---|---|
-| Saved, or unchanged | Name the branch. Unless it is `main`, the plan waits there until the user merges it. Pass on any warnings |
-| Errors | Fix the named file, save again |
+| Saved, or unchanged | Name the branch. Unless it is `main`, the plan waits there until the user merges it. Pass on the list of uploaded files in one line, and any warnings |
+| Errors | Fix your files and save again. For a file you did not change, report it |
 | Someone changed this file | `open <slug> --new`, add your changes to the new folder, save that |
-| `main` and the waiting branch hold different versions | Tell the user to merge the waiting branch on GitHub first, then save again. Never merge it yourself |
+| `main` and the waiting branch hold different versions | Tell the user to merge the waiting branch on GitHub first, or delete the waiting branch if it was merged already, then save again. Never merge or delete it yourself |
 | Others kept saving | Run the same command again |
 | GitHub refused, did not let `hq` in, or could not be reached | See "If saving is not possible here" |
+| Anything else, such as a warning from `open`, "not a git repository", "no main branch", "cannot be joined" or "could not finish" | Pass on its words and keep the work folder |
 
 ## Update a plan
 
 For "update the plan for".
 
-1. `node <checker>/bin/hq.mjs open <slug>`. An unfinished work folder comes back by itself. Read what is in it first.
+1. `node <checker>/bin/hq.mjs open <slug>`. An unfinished work folder comes back by itself. Read what is in it first. If it changed a short while ago and not by you, ask the user or take a separate folder with `open <slug> --new`.
 2. Was the plan never saved (no `PLAN.md` for this product in the plans copy)?
    - No question is left in `waiting_on_owner` (ids that start with `review-` do not count), and the answers stand under Decisions: run the reviews if they were not done, then carry on.
    - No answers from the user: show the page and its questions again, and stop.
    - Answers: go to step 7 of "Plan a product".
 3. Open `references/plan-format.md` before you change any file.
 4. Compare the plan with the code, the results and newer documents.
-5. Correct it in place. No diary and no change log. A replaced decision stays in the table, marked as replaced.
-6. An answered question becomes a row under Decisions and leaves `waiting_on_owner`.
-7. Set `generated` after your last edit. A check by the user is dated as in step 7 of "Plan a product". Set `stale_after` from a known date: the nearest `decide_by`, a deadline the user gave, or 90 days after the oldest rival or fee check. With none of these, leave it out.
-8. Check, save, and say what changed.
+5. Correct it in place. No diary and no change log. A replaced decision stays in the table, marked as replaced. An answered question becomes a row under Decisions and leaves `waiting_on_owner`.
+6. Set `generated` after your last edit. A check by the user is dated as in step 7 of "Plan a product". Set `stale_after` from a known date: the nearest `decide_by`, a deadline the user gave, or 90 days after the oldest rival or fee check. With none of these, leave it out.
+7. Check, save, and say what changed.
 
 ## Experiments
 
@@ -109,7 +109,7 @@ For "new experiment for", starting one, or "close the experiment": open `referen
 
 For "what is the next step for X?", "who are X's rivals?" and the like. Change nothing.
 
-Read `ideas/index.md` in the plans copy. Its line gives the stage and the next step: for those, answer from it. For anything else, open that product's `index.md`, then the one file that answers. Do not search other folders or compare work folders.
+Read `ideas/index.md` in the plans copy. Its line gives the stage and the next step: for those, answer from it. For anything else, open that product's `index.md`, then the one file that answers. If the time in the copy's `.hq-copy` file is more than a day old, say that time. Do not search other folders or compare work folders.
 
 If the product is not in the list, run `today` (below): it also names plans that are not saved yet. Without settings, read only the folder the user names, or say you cannot tell.
 

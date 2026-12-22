@@ -41,7 +41,7 @@
     {
       "name": "idea-forge",
       "source": "./plugins/idea-forge",
-      "description": "Two-stage business idea pipeline: surface opportunity gaps and evaluate viability."
+      "description": "Business idea pipeline and product plans: surface opportunity gaps, evaluate viability, and keep one plan for each app, game or channel."
     },
     {
       "name": "business-docs",

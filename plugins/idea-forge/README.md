@@ -77,7 +77,7 @@ The scoring rubric adapts to the idea's model type: directory, e-commerce, SaaS,
 - Claude Code with plugin support, or Codex
 - For `product-plan` checks and saving: Node 22 or newer and the `hq` script
 - No external services required (file-based by default)
-- Optional: nikai research CLI for enhanced research agent tooling
+- Optional: a research CLI for the research agents
 
 ## Contributing
 
