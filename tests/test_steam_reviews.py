@@ -127,6 +127,45 @@ class Collect(unittest.TestCase):
             self.assertEqual(fake.inputs, [])
             self.assertEqual(checkpoint.read_text(), before)
 
+    def test_failed_purchase_totals_keep_the_pages_already_read(self):
+        import tempfile
+        pages = {'*': {'query_summary': {'total_reviews': 2}, 'reviews': [review(1)], 'cursor': 'B'},
+                 'B': {'reviews': [review(2)], 'cursor': 'C'},
+                 'C': {'reviews': []}}
+
+        class NoTotals(FakeSteam):
+            def __call__(self, url):
+                if '"num_per_page": 0' in urllib.parse.unquote(url):
+                    raise ConnectionResetError('reset')
+                return super().__call__(url)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            checkpoint = Path(tmp) / 'partial.json'
+            with self.assertRaisesRegex(RuntimeError, 'every page was read.*run the same command again'):
+                run(NoTotals(pages), retries=1, checkpoint=checkpoint)
+            fake = FakeSteam(pages, summaries={(3, 'all'): (2, 2)})
+            meta, reviews = run(fake, checkpoint=checkpoint)
+        self.assertEqual(sorted(r['recommendationid'] for r in reviews), ['1', '2'])
+        self.assertEqual(meta['purchase_filters']['steam_all_languages']['reviews'], 2)
+        self.assertEqual([p['cursor'] for p in fake.inputs if p['num_per_page'] != 0], ['C'])
+
+
+class Commands(unittest.TestCase):
+    def test_cards_refuse_a_folder_that_holds_another_app(self):
+        import contextlib
+        import io
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / 'collection.json').write_text(json.dumps({'appid': 42}))
+            (Path(tmp) / 'reviews.json').write_text(json.dumps([review(1)]))
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out), self.assertRaisesRegex(ValueError, 'app 42, not 999'):
+                sr.main(['cards', '999', tmp])
+            self.assertEqual(out.getvalue(), '')
+            with contextlib.redirect_stdout(out):
+                sr.main(['cards', '42', tmp])
+        self.assertTrue(json.loads(out.getvalue())[0]['url'].endswith('/recommended/42/'))
+
 
 class Summarize(unittest.TestCase):
     @staticmethod

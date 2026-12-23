@@ -69,7 +69,7 @@ def collect(appid, fetch=http_get, retries=12, sleep=time.sleep, pause=1.2, curs
     """Page through every review. Returns (meta, reviews). Stops on an empty page or a repeated cursor.
 
     With `checkpoint` (a path), progress is saved every `checkpoint_every` pages and when a page
-    fails, and an existing checkpoint is resumed instead of starting again. A checkpoint from
+    or the purchase totals fail, and an existing checkpoint is resumed instead of starting again. A checkpoint from
     another app is refused, so two games' reviews never end up in one corpus.
     """
     params = {**BASE_INPUT, 'appid': int(appid)}
@@ -116,6 +116,12 @@ def collect(appid, fetch=http_get, retries=12, sleep=time.sleep, pause=1.2, curs
         if pages % checkpoint_every == 0:
             save()
         sleep(pause)
+    try:
+        filters = purchase_filters(appid, fetch, retries, sleep, log, store_language)
+    except RuntimeError as error:
+        save()
+        again = 'run the same command again to finish' if checkpoint else 'nothing was saved without a checkpoint'
+        raise RuntimeError(f'every page was read but the purchase totals failed; {again}') from error
     meta = {
         'appid': int(appid),
         'snapshot_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds'),
@@ -125,7 +131,7 @@ def collect(appid, fetch=http_get, retries=12, sleep=time.sleep, pause=1.2, curs
         'unique_reviews': len(seen),
         'stop_reason': stop,
         'resumed_from': resumed_from,
-        'purchase_filters': purchase_filters(appid, fetch, retries, sleep, log, store_language),
+        'purchase_filters': filters,
         'retries': log,
     }
     return meta, list(seen.values())
@@ -264,6 +270,8 @@ def main(argv=None):
         (out / 'summary.json').write_text(json.dumps(summary, indent=1))
         print(render(summary))
     else:
+        if meta['appid'] != int(args.appid):  # the cards' links are built from the app id
+            raise ValueError(f'{out} holds reviews of app {meta["appid"]}, not {args.appid}')
         print(json.dumps(cards(args.appid, reviews, args.language, args.limit), indent=1, ensure_ascii=False))
     return 0
 
