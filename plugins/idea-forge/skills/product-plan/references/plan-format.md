@@ -42,7 +42,7 @@ The header needs `type`, `title` and `description` (one line, 160 characters at 
 | `genre` | games | `tower-defence`, `strategy`, `action`, `survival`, `management`, `tactics-rpg`, `puzzle`, `card`, `casual`, `story` |
 | `subgenre`, `parent` | no | Free text for the finer genre; the launcher the game sits in |
 | `next` | no, but always fill it | One step that can be done this week |
-| `waiting_on_owner` | no | A list of `{id, ask, choices, since}`. `id`, `ask` and `since` are required |
+| `waiting_on_owner` | no | A list of `{id, ask, choices, since}`. `id`, `ask` and `since` are required. `id`: lowercase letters, digits and hyphens, used once in the plan. Each choice is one line of text, in quotes if it holds `: ` |
 | `gate` | no | The experiment that decides, as `<slug>--<short-name>` |
 | `url`, `code`, `channels`, `ideas` | no | Address; code folder, relative to the folder that holds the user's projects; list of channels; list of related idea slugs |
 

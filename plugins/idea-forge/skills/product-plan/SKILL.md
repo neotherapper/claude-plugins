@@ -1,9 +1,9 @@
 ---
 name: product-plan
-description: "Create and keep one plan for each product: an app, a game or a YouTube channel. Use when the user says 'plan this app', 'plan this game', 'plan my channel', 'update the plan for', 'new experiment for', 'close the experiment', 'what needs me', or asks what is next for a product, or asks for a product's roadmap, personas, user stories, competitors or ways to earn. Not for judging whether an idea is worth building (use evaluate), finding ideas (use generate), or planning a coding task."
+description: "Create and keep one plan for each product: an app, a game or a YouTube channel. Use when the user says 'plan this app', 'plan this game', 'plan my channel', 'update the plan for', 'new experiment for', 'close the experiment', 'what needs me', or asks what is next for a product, or asks for a product's roadmap, personas, user stories, competitors or ways to earn. Also when a pasted line starts with 'HQ answer:', 'HQ idea:' or 'HQ new idea:', or the user parks, drops or adds an idea. Not for judging whether an idea is worth building (use evaluate), finding ideas (use generate), or planning a coding task."
 license: MIT
 metadata:
-  version: "0.3.0"
+  version: "0.4.0"
 ---
 
 # Product Plan
@@ -111,7 +111,7 @@ For "what is the next step for X?", "who are X's rivals?" and the like. Change n
 
 Read `ideas/index.md` in the plans copy. Its line gives the stage and the next step: for those, answer from it. For anything else, open that product's `index.md`, then the one file that answers. If the time in the copy's `.hq-copy` file is more than a day old, say that time. Do not search other folders or compare work folders.
 
-If the product is not in the list, run `today` (below): it also names plans that are not saved yet. Without settings, read only the folder the user names, or say you cannot tell.
+If the product is not in the list, look in `ideas/catalogue.yaml` of the plans copy (products without a plan), then run `today` (below): it also names plans that are not saved yet. Without settings, read only the folder the user names, or say you cannot tell.
 
 ## What needs me
 
@@ -120,6 +120,10 @@ Run `node <checker>/bin/hq.mjs today` and answer from its output, without openin
 If it reports an error, say so and what to do. Never answer "nothing" from an error, from empty output or from a script that did not run. Without settings, say you cannot tell.
 
 When the user answers one of the listed questions, continue with "Update a plan" for that product.
+
+## Answers from the overview site, and products without a plan
+
+For lines that start with `HQ answer:`, `HQ idea:` or `HQ new idea:`, for an idea to add, park or drop, and to change a product that has no plan: open `references/product-list.md` and follow it.
 
 ## If saving is not possible here
 
