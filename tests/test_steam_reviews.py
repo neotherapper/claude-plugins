@@ -114,6 +114,19 @@ class Collect(unittest.TestCase):
         page_cursors = [p['cursor'] for p in fake.inputs if p['num_per_page'] != 0]
         self.assertEqual(page_cursors, ['C', 'D'])
 
+    def test_checkpoint_of_another_app_is_refused_and_kept(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            checkpoint = Path(tmp) / 'partial.json'
+            with self.assertRaises(RuntimeError):
+                run(FakeSteam({}, failures=1), retries=1, checkpoint=checkpoint)
+            before = checkpoint.read_text()
+            fake = FakeSteam({'*': {'reviews': []}})
+            with self.assertRaisesRegex(ValueError, 'app 42, not 999'):
+                sr.collect(999, fetch=fake, sleep=lambda s: None, checkpoint=checkpoint)
+            self.assertEqual(fake.inputs, [])
+            self.assertEqual(checkpoint.read_text(), before)
+
 
 class Summarize(unittest.TestCase):
     @staticmethod
@@ -157,6 +170,12 @@ class Summarize(unittest.TestCase):
         picked = sr.cards(42, reviews)
         self.assertEqual([c['recommendationid'] for c in picked], ['1', '3'])
         self.assertTrue(picked[0]['url'].endswith('/recommended/42/'))
+
+    def test_cards_keep_reviews_without_playtime(self):
+        no_playtime = review(1)
+        del no_playtime['author']['playtime_at_review']
+        picked = sr.cards(42, [no_playtime, review(2, hours=3)])
+        self.assertEqual({c['recommendationid']: c['hours_at_review'] for c in picked}, {'1': None, '2': 3.0})
 
     def test_cards_state_their_purchase_scope(self):
         picked = sr.cards(42, [review(1, steam=False, free=True), review(2)])

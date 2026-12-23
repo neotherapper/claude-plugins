@@ -69,7 +69,8 @@ def collect(appid, fetch=http_get, retries=12, sleep=time.sleep, pause=1.2, curs
     """Page through every review. Returns (meta, reviews). Stops on an empty page or a repeated cursor.
 
     With `checkpoint` (a path), progress is saved every `checkpoint_every` pages and when a page
-    fails, and an existing checkpoint is resumed instead of starting again.
+    fails, and an existing checkpoint is resumed instead of starting again. A checkpoint from
+    another app is refused, so two games' reviews never end up in one corpus.
     """
     params = {**BASE_INPUT, 'appid': int(appid)}
     seen, log = {}, []
@@ -77,6 +78,9 @@ def collect(appid, fetch=http_get, retries=12, sleep=time.sleep, pause=1.2, curs
     checkpoint = Path(checkpoint) if checkpoint else None
     if checkpoint and checkpoint.exists():
         saved = json.loads(checkpoint.read_text())
+        if saved.get('appid') != int(appid):
+            raise ValueError(f'{checkpoint} belongs to app {saved.get("appid")}, not {appid}; '
+                             'use another output folder, or remove the file to start again')
         cursor = resumed_from = saved['cursor']
         seen, pages, summary, log = saved['reviews'], saved['pages'], saved['query_summary'], saved['retries']
     cursors = {cursor}
@@ -85,7 +89,7 @@ def collect(appid, fetch=http_get, retries=12, sleep=time.sleep, pause=1.2, curs
         if checkpoint:
             # Write then rename, so a run killed mid-save keeps the previous checkpoint intact.
             tmp = checkpoint.with_suffix('.tmp')
-            tmp.write_text(json.dumps({'cursor': cursor, 'pages': pages, 'query_summary': summary,
+            tmp.write_text(json.dumps({'appid': int(appid), 'cursor': cursor, 'pages': pages, 'query_summary': summary,
                                        'retries': log, 'reviews': seen}))
             tmp.replace(checkpoint)
     while True:
@@ -218,13 +222,17 @@ def cards(appid, reviews, language='english', limit=8):
     """Most recent substantive cards per sentiment, with the public URL that cites each one."""
     pool = sorted((r for r in reviews if r['language'] == language), key=lambda r: -r['timestamp_created'])
     out = []
+
+    def hours(review):  # Steam omits playtime_at_review on some reviews
+        minutes = review['author'].get('playtime_at_review')
+        return None if minutes is None else round(minutes / 60, 1)
     for up in (True, False):
         picked = [r for r in pool if r['voted_up'] is up and len(r['review'].split()) >= 8][:limit]
         # The purchase fields let a reader state the cards' scope; on a free-to-play game every
         # review carries steam_purchase, so the flag cannot narrow cards to buyers there.
         out += [{'sentiment': 'positive' if up else 'negative', 'recommendationid': r['recommendationid'],
                  'steam_purchase': bool(r.get('steam_purchase')), 'received_for_free': bool(r.get('received_for_free')),
-                 'hours_at_review': round(r['author']['playtime_at_review'] / 60, 1),
+                 'hours_at_review': hours(r),
                  'url': f"https://steamcommunity.com/profiles/{r['author']['steamid']}/recommended/{appid}/",
                  'text': r['review'][:420]} for r in picked]
     return out
