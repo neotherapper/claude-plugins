@@ -10,7 +10,7 @@ Idea Forge guides you through finding and validating business ideas, from domain
 |---------|-------------|
 | `/idea-forge:generate` | Surface 3-5 evaluator-ready idea seeds from domain research |
 | `/idea-forge:evaluate` | Score one idea through a 5-agent research pipeline and produce a verdict |
-| `/idea-forge:product-plan` | Write a one-page product plan, ask up to three questions, and keep it up to date |
+| `/idea-forge:product-plan` | Write a one-page product plan, ask up to three questions, and keep it up to date. Also files field guides, rivals and studies beside it |
 
 ## Quick start
 

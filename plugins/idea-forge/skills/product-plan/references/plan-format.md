@@ -36,7 +36,7 @@ The header needs `type`, `title` and `description` (one line, 160 characters at 
 |---|---|---|
 | `kind` | yes | `app`, `game`, `youtube` |
 | `platform` | yes | `{built: [...], planned: [...]}`, both lists, from `web`, `installable-web`, `telegram-bot`, `telegram-mini-app`, `iphone`, `android`, `desktop`, `steam`, `itch`, `youtube`, `other` |
-| `stage` | yes | `idea`, `planned`, `building`, `live`, `parked`, `stopped`. A new plan is `planned`; `idea` only if the user is only considering it |
+| `stage` | yes | `idea`, `planned`, `building`, `live`, `parked`, `stopped`. A new plan is `planned`; `idea` if the user is only considering it, or asked only for research |
 | `who_pays` | yes | One line: who pays, or who the money comes from |
 | `north_star` | from `planned` on | `{measure, target, by}`, or `{experiment: <slug>--<short-name>}` |
 | `genre` | games | `tower-defence`, `strategy`, `action`, `survival`, `management`, `tactics-rpg`, `puzzle`, `card`, `casual`, `story` |

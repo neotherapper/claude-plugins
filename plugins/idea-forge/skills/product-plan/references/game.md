@@ -26,6 +26,8 @@ Choose on the first page and write the choice under Decisions, marked "our guess
 
 - The three closest games: core loop, price, platform, last update, and what players complain about.
 - The simplest or free alternative counts as a rival.
+- **Learn from rivals; do not drop an idea because of them.** A game like it, out or only announced, says nothing about whether it is fun or well made. For each one write what it does well and what it does badly in fun, graphics and mechanics, and what ours could do better.
+- `Closest rival:` in the plan names the point in fun, graphics or mechanics where ours should win. Before anyone has played ours, call it a guess and make it the first experiment.
 - The conventions below, checked against those games. Break one on purpose or not at all.
 - The rules and fees of the portal or store, on its own pages, with the date.
 

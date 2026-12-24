@@ -1,0 +1,67 @@
+# Guides, studies and facts
+
+Open this for a field guide, a competitor analysis, a feature comparison, a review analysis, a playtest report, or research on a new idea, a genre or a category.
+
+A **guide** is about one product. A **study** answers a question about a genre, a category or a way to earn. Both can be any page or file. What the overview site needs is one small record that says where it is.
+
+## Before you start
+
+1. Read what exists: `documents/index.md` in the plans copy, then the record that fits. A newer study may answer the question already.
+2. For rivals run `node <checker>/bin/hq.mjs rivals`. It names the genres and categories that have rivals. Then run it with the one that fits. It lists every rival that one of the user's products already faces. Add what is missing. Do not research the same rival again unless its row is older than 90 days.
+3. For data about apps, games, video, demand, companies or a country, read the file named by `sources` in the settings before you search the web. If a row fits, use it. If it says do not use, stop. If a script fails, say so: a source that fails is not an empty answer.
+
+## Each thing has one home
+
+| What | Home |
+|---|---|
+| Goal, roadmap, decisions, questions | `PLAN.md`. A product without a plan: `waiting` in its record |
+| Features and their state | One table: the product's own `data/features.csv`, or the table that the record names |
+| Rivals | One table per product, in the same way. The site joins them, so a shared rival is never copied to another product |
+| People and stories | `USERS.md` |
+| Screens, rosters, balance trials, playtests | The guide |
+| What is true for a whole genre or category | A study |
+| Many rows, raw pages | Outside the repository, and the study says where |
+| Sales and income | The numbers folder, nowhere else |
+
+Something that has a home already gets a link in your page, not a second copy.
+
+## Research on a new idea
+
+"Research competitors for a sleep tracker", for something that is not a product yet. The result is one product folder with stage `idea`, so every idea looks the same and can be compared.
+
+1. `open <slug>`. If the plans copy has this product already, go to "Update a plan" in SKILL.md.
+2. Write three files as in `references/plan-format.md`:
+   - `data/competitors.csv`: the rivals, each with a link, a price and the day you read it.
+   - `MARKET.md`: what they do well, what users complain about, what is free.
+   - `PLAN.md`: one page with `stage: idea`. It says who would pay, the closest rival, a reason to choose this one or "No reason yet to choose this", and the cheapest test as `next`.
+3. Check and save. No record in `documents/` and no entry in the product list: the folder is enough.
+4. Answer with the rivals, what to learn from them, your judgement and where it was saved. Many rivals are a fact to write down, not a verdict. For a game, follow "Research" in `references/game.md`. End with: "Saved as an idea. Nothing is built now."
+
+## Make a guide
+
+1. Keep the parts that only this product has. For plan, rivals and people, link to the product's page.
+2. Save the file in the `docs` folder of the product's code, so it is kept with the code. A session's own folder is lost with the computer: use it only when the product has no code yet. Put `field-guide`, `roadmap`, `scorecard` or `north-star` in the file name: the site finds unlisted guides by these words. Give the parts anchors.
+3. Write the record `documents/<slug>--<short-name>.md` in a work folder (`open <slug>`). The format is in `<checker>/FORMATS.md`, under "documents".
+4. Check and save, as for a plan.
+
+A playtest report says who played (a person, a bot, the maker), how many, and what they did. A bot shows whether a game works and where it is too hard. It does not show whether it is fun.
+
+## Make a study
+
+1. Write the question and the decision it serves in one line. No decision: ask the user what it is for.
+2. Collect facts, one claim per row, in `facts.csv` beside the study:
+   `id,topic,subject,attribute,claim,value,unit,scope,source_url,source_title,quote,says,opened,published,read_on,recheck_on,status,replaces,limits`
+   - `quote`: the exact words on the page, under 15 words.
+   - `says`: `official`, `measured`, `vendor`, `third_party` or `estimate`.
+   - `opened`: `page` if you opened it, `snippet` if you only saw a search result. A decision never rests on a snippet.
+3. Run the quote check that the settings name (`facts_check`). It finds the quotes. It does not show that a claim is right.
+4. For each fact that a decision rests on, a second reader who did not write it opens the page and says whether it supports the claim.
+5. Write the page in this order: the answer, how sure, what changed since the last study, scope, buyers, products and rivals, features, prices, what users say, rules, gaps, files. Mark what is your own judgement.
+6. Write a record of type `Study` with a section `## The answer` of at most five sentences.
+7. If it replaces an older study, set `status: deprecated` and `superseded_by` there the same day.
+
+Reviews and forum posts: count how many you read and from where. Quote briefly, without names. Some sites forbid scripts: the list of sources says which.
+
+## A category page
+
+The site makes it from the records and tables. Do not write one by hand. To improve it, correct a table or a study.

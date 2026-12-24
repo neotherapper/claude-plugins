@@ -28,12 +28,13 @@ products:
     title: Bread Timer
     description: Tells a home baker when to do the next step.
     kind: app            # app, game or youtube; a game also has genre
-    platform: {built: [], planned: [web]}
+    category: maker-tools   # optional; the values are in <checker>/FORMATS.md, "Fixed lists"
+    platform: {built: [], planned: [web]}   # web, installable-web, telegram-bot, telegram-mini-app, iphone, android, desktop, steam, itch, youtube, other
     stage: idea          # idea, planned, building, live, parked or stopped
     ideas: [bread-timer] # idea files this product came from
 ```
 
-`url`, `code`, `parent` and `ideas` are optional, everything else is required. The check names a field that is missing or wrong.
+`category`, `url`, `code`, `parent` and `ideas` are optional, everything else is required. The check names a field that is missing or wrong.
 
 - **Change it:** `node <checker>/bin/hq.mjs open catalogue`, edit `ideas/catalogue.yaml` in the folder it prints, set `generated`, check, save with a message like `docs(plans): park two ideas`.
 - **A product gets its first plan:** save the plan, then remove its entry from the list in the same way. Carry `ideas`, `url`, `code` and `parent` over to the plan.

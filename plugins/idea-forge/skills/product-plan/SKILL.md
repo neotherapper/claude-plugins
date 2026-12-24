@@ -1,9 +1,9 @@
 ---
 name: product-plan
-description: "Create and keep one plan for each product: an app, a game or a YouTube channel. Use when the user says 'plan this app', 'plan this game', 'plan my channel', 'update the plan for', 'new experiment for', 'close the experiment', 'what needs me', or asks what is next for a product, or asks for a product's roadmap, personas, user stories, competitors or ways to earn. Also when a pasted line starts with 'HQ answer:', 'HQ idea:' or 'HQ new idea:', or the user parks, drops or adds an idea. Not for judging whether an idea is worth building (use evaluate), finding ideas (use generate), or planning a coding task."
+description: "Create and keep one plan for each product: an app, a game or a YouTube channel. Use when the user says 'plan this app', 'plan this game', 'plan my channel', 'update the plan for', 'new experiment for', 'close the experiment', 'what needs me', or asks what is next for a product, or asks for a product's roadmap, personas, user stories, competitors or ways to earn. Also when a pasted line starts with 'HQ answer:', 'HQ idea:' or 'HQ new idea:', or the user parks, drops or adds an idea. Also for a field guide, a competitor analysis, a feature comparison, a review analysis, a playtest report or a study of a genre or category, and when the user leaves the choice of work to you ('improve something', 'what should I work on'). Not for judging whether an idea is worth building (use evaluate), finding ideas (use generate), or planning a coding task."
 license: MIT
 metadata:
-  version: "0.4.0"
+  version: "0.5.0"
 ---
 
 # Product Plan
@@ -23,6 +23,9 @@ work_home: ~/plans-work          # work folders
 numbers_home: ~/plans-numbers    # private figures
 checker: ~/plans/tools/hq        # folder of the hq script
 save_to: plans-inbox             # main only after the user says so
+sources: ~/plans/tools/SOURCES.md   # optional: data sources and scripts, and what not to use
+facts_check: node ~/plans/tools/kb/kb.mjs check   # optional: finds each quote on its page
+after_save: zsh ~/plans/tools/rebuild.sh   # optional: rebuilds the overview site
 ```
 
 `<checker>` below is the `checker` value. Run the script as `node <checker>/bin/hq.mjs <command>`.
@@ -38,6 +41,18 @@ save_to: plans-inbox             # main only after the user says so
 
 **`work_home` cannot be written:** ask for write access. If you cannot get it, use a temporary folder, say so and give the folder. See "If saving is not possible here".
 
+## First: the goal
+
+Run `node <checker>/bin/hq.mjs goal` before you plan, research or choose work. It prints the user's goal, the product that is pushed now and what agents may do alone. Act on it:
+
+| The user | You |
+|---|---|
+| Leaves the choice of work to you | Take the next step of the pushed product. None chosen: say so and ask the user to choose. Never choose for them |
+| Brings a new idea, or asks for research on one | Follow "Research on a new idea" in `references/documents.md`: the result is saved, not only told. Do not build. Say in one line that a product is being pushed first, or that none is chosen yet |
+| Asks for a certain piece of work | Do it. At most one line about the goal |
+
+It fails, or there is no goal page: say so in one line and carry on.
+
 ## Plan a product
 
 For "plan this app", "plan this game" or "plan my channel".
@@ -48,7 +63,7 @@ For "plan this app", "plan this game" or "plan my channel".
 4. **Write only `ideas/<slug>/PLAN.md`,** one page. Open `references/plan-format.md`, and `references/app.md`, `references/game.md` or `references/youtube.md` for the kind.
    - `Closest rival:` under "The promise": the rival hardest to beat, usually the simplest or cheapest. Name one thing it does not offer, going by its own page, and this product will, on the platform you plan. "Easier" or "less setup" alone is not a reason. With none, write "No reason yet to choose this" and make finding one the next step.
    - `Could earn by:` under it: what people pay for, a first price (our guess, based on the rivals' prices) and when you ask for it. A rival's price used as that base has its link and date on the page. Without web search, write "our guess, rivals' prices not checked". The roadmap asks for money before the stage that adds more content or features; this does not apply to adverts and payouts. If you ask for money before something is built, the page says to tell people openly that it is not there yet, and to refund them if it does not come. Money with no price (adverts, a platform's payout, affiliate): name instead the first level or rule that unlocks it, with its source and date, or "not checked yet".
-   - A new plan has stage `planned`. Use `idea` only if the user says they are only considering it.
+   - A new plan has stage `planned`. Use `idea` if the user says they are only considering it, or asked only for research.
    - Fill in what the user did not say and mark it "our guess", rules and targets too.
    - `next`: one person can do it this week, without building if possible, and its result could change the plan. The first roadmap stage names the result of this step that means stop, as a target in the present tense: "if 0 of 20 visitors pay, stop".
    - Decisions has a row for the goal: where the number comes from (the user, or your reason) and which result makes you stop or change. It also says what reaching the goal would earn, from the price and the target, or "earns nothing yet".
@@ -76,6 +91,8 @@ node <checker>/bin/hq.mjs save <work folder> -m "docs(plans): add <title> plan"
 
 The message holds no figures and no keys. Saving uploads to the branch named in `save_to`.
 
+If the settings have `after_save`, run that command once after the last save, so the overview site shows the change. If it fails, say so in one line; the plan is saved all the same.
+
 | It says | Do |
 |---|---|
 | Saved, or unchanged | Name the branch. Unless it is `main`, the plan waits there until the user merges it. Pass on the list of uploaded files in one line, and any warnings |
@@ -100,6 +117,10 @@ For "update the plan for".
 5. Correct it in place. No diary and no change log. A replaced decision stays in the table, marked as replaced. An answered question becomes a row under Decisions and leaves `waiting_on_owner`.
 6. Set `generated` after your last edit. A check by the user is dated as in step 7 of "Plan a product". Set `stale_after` from a known date: the nearest `decide_by`, a deadline the user gave, or 90 days after the oldest rival or fee check. With none of these, leave it out.
 7. Check, save, and say what changed.
+
+## Guides, rivals and research
+
+For a field guide, a competitor analysis, a feature comparison, a review analysis, a playtest report, or research on a new idea, a genre or a category: open `references/documents.md` and follow it. This also holds when another research skill does the searching: that skill finds, this one decides where the result goes.
 
 ## Experiments
 
