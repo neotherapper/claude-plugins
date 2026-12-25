@@ -41,6 +41,8 @@ node <checker>/bin/hq.mjs results add <way> money <total> --source "<where you r
 - An estimate is an amount too. When the final figure comes, write it with the same last day.
 - You could not read it: write nothing. "Not known" is right, 0 is not.
 
+**When the product can count it itself**, let it report. `results read` asks the product once a day and writes payments, money, use and return, so nobody types them. What the product must answer is in `<checker>/FORMATS.md`, under "Reports". It needs a private address in the product and a settings file in the numbers folder. Build it on a branch. Putting it live and adding its secret to the keychain are the user's. Until then, and for every place without a report, write the number by hand as above. The command says when a total by hand is needed first.
+
 Read a signed-in page only when the user asked for that number or that place. Never put a token, a password or an address that holds one into an entry.
 
 ## Lines from the overview site
