@@ -3,7 +3,7 @@ name: product-plan
 description: "Where plans, field guides and research about the user's products are made and kept. Use it for any of these, about an app, a game, a YouTube channel, a new idea, a genre or a category: a plan, a field guide, competitor or market research, a feature comparison, a review analysis, a playtest report, a ranking of ideas, personas, user stories, an experiment ('plan this app', 'make a field guide for', 'research competitors for', 'update the plan for', 'close the experiment'). Use it also when another skill or a web search does the finding: this one saves the result where the user finds it again. Use it for what the products earn and which ways to earn are open, when the user asks what is next or 'what needs me', leaves the choice of work to you ('improve something'), pastes a line that starts with 'HQ ' ('HQ answer:', 'HQ idea:', 'HQ way:', 'HQ note:'), or parks, drops or adds an idea. Not for judging whether an idea is worth building (use evaluate), finding ideas (use generate), or planning a coding task."
 license: MIT
 metadata:
-  version: "0.6.1"
+  version: "0.6.2"
 ---
 
 # Product Plan

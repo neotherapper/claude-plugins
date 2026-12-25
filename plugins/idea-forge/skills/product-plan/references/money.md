@@ -43,6 +43,8 @@ node <checker>/bin/hq.mjs results add <way> money <total> --source "<where you r
 
 **When the product can count it itself**, let it report. `results read` asks the product once a day and writes payments, money, use and return, so nobody types them. What the product must answer is in `<checker>/FORMATS.md`, under "Reports". It needs a private address in the product and a settings file in the numbers folder. Build it on a branch. Putting it live and adding its secret to the keychain are the user's. Until then, and for every place without a report, write the number by hand as above. The command says when a total by hand is needed first.
 
+**Visits of all sites** come the same way, with one read-only key: `results read visits`. When the numbers folder has no `visits.yaml`, read them by hand. What to put in it is in `FORMATS.md`, under "Visits".
+
 Read a signed-in page only when the user asked for that number or that place. Never put a token, a password or an address that holds one into an entry.
 
 ## Lines from the overview site
