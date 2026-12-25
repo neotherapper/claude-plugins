@@ -26,3 +26,7 @@ Read `generator.md` and follow its four sections in order:
 4. **Seeds:** flesh out the top 3–5 into evaluator-ready seeds and save the seed file.
 
 The run is done when the seed file is saved and the user has the shortlist with one line per seed. Then offer to evaluate whichever seed they pick.
+
+## Where the files go
+
+If `~/.config/idea-forge/config.yaml` exists (or the file named by `$IDEA_FORGE_CONFIG`), the user keeps plans in one repository and sees them on an overview site. Then read `ideas/_registry/` from the folder that the settings call `plans_copy`, and save the seed file and the shortlist as "Many ideas in one ranking" in `../product-plan/references/documents.md` says. Without that file, use the paths above in the current project.

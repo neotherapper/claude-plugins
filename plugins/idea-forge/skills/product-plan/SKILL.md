@@ -1,9 +1,9 @@
 ---
 name: product-plan
-description: "Where plans, field guides and research about the user's products are made and kept. Use it for any of these, about an app, a game, a YouTube channel, a new idea, a genre or a category: a plan, a roadmap, a field guide, competitor or market research, a feature comparison, a review analysis, a playtest report, personas, user stories, ways to earn, an experiment ('plan this app', 'plan this game', 'make a field guide for', 'research competitors for', 'update the plan for', 'new experiment for', 'close the experiment'). Use it also when another skill or a web search does the finding: this one saves the result where the user finds it again. Use it when the user asks what is next or 'what needs me', leaves the choice of work to you ('improve something'), pastes a line that starts with 'HQ answer:', 'HQ idea:' or 'HQ new idea:', or parks, drops or adds an idea. Not for judging whether an idea is worth building (use evaluate), finding ideas (use generate), or planning a coding task."
+description: "Where plans, field guides and research about the user's products are made and kept. Use it for any of these, about an app, a game, a YouTube channel, a new idea, a genre or a category: a plan, a roadmap, a field guide, competitor or market research, a feature comparison, a review analysis, a playtest report, a score or ranking of ideas, personas, user stories, ways to earn, an experiment ('plan this app', 'plan this game', 'make a field guide for', 'research competitors for', 'update the plan for', 'new experiment for', 'close the experiment'). Use it also when another skill or a web search does the finding: this one saves the result where the user finds it again. Use it when the user asks what is next or 'what needs me', leaves the choice of work to you ('improve something'), pastes a line that starts with 'HQ answer:', 'HQ idea:' or 'HQ new idea:', or parks, drops or adds an idea. Not for judging whether an idea is worth building (use evaluate), finding ideas (use generate), or planning a coding task."
 license: MIT
 metadata:
-  version: "0.5.0"
+  version: "0.5.1"
 ---
 
 # Product Plan
@@ -49,6 +49,7 @@ Run `node <checker>/bin/hq.mjs goal` before you plan, research or choose work. I
 |---|---|
 | Leaves the choice of work to you | Take the next step of the pushed product. None chosen: say so and ask the user to choose. Never choose for them |
 | Brings a new idea, or asks for research on one | Follow "Research on a new idea" in `references/documents.md`: the result is saved, not only told. Do not build. Say in one line that a product is being pushed first, or that none is chosen yet |
+| Has an idea scored, or ideas ranked, by any skill | Save the result as in "A score or a ranking of ideas" in `references/documents.md` |
 | Asks for a certain piece of work | Do it. At most one line about the goal |
 
 It fails, or there is no goal page: say so in one line and carry on.

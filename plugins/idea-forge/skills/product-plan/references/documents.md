@@ -1,6 +1,6 @@
 # Guides, studies and facts
 
-Open this for a field guide, a competitor analysis, a feature comparison, a review analysis, a playtest report, or research on a new idea, a genre or a category.
+Open this for a field guide, a competitor analysis, a feature comparison, a review analysis, a playtest report, research on a new idea, a genre or a category, or a score or ranking of ideas.
 
 A **guide** is about one product. A **study** answers a question about a genre, a category or a way to earn. Both can be any page or file. What the overview site needs is one small record that says where it is.
 
@@ -36,6 +36,25 @@ Something that has a home already gets a link in your page, not a second copy.
    - `PLAN.md`: one page with `stage: idea`. It says who would pay, the closest rival, a reason to choose this one or "No reason yet to choose this", and the cheapest test as `next`.
 3. Check and save. No record in `documents/` and no entry in the product list: the folder is enough.
 4. Answer with the rivals, what to learn from them, your judgement and where it was saved. Many rivals are a fact to write down, not a verdict. For a game, follow "Research" in `references/game.md`. End with: "Saved as an idea. Nothing is built now."
+
+## A score or a ranking of ideas
+
+For the result of `evaluate`, of any other skill that scores or ranks ideas, and of your own comparison. A score card alone, a session page or a file in the current project does not show on the overview site.
+
+**One idea with a verdict**
+
+1. `open <slug>`. Where the other skill says `ideas/<slug>/`, use that folder in the work folder. Leave out its lists under `ideas/_registry/`: `save` does not carry them.
+2. Write the three files of "Research on a new idea" from what the score already holds. Do no new research. A rival that only the score names is written as "named by the score, not checked", in `MARKET.md`; `competitors.csv` then has only its first line. An unknown price is "price not set".
+3. In `PLAN.md` the verdict, the score with its scale and the main reason are a row under Decisions. Link the score card if there is a file. `next` is the cheapest test, with the result that would change the verdict. The score gives a pass mark but no stop line: less than the pass mark means stop.
+4. Put the choice in `waiting_on_owner`, with the choices Go, Park and Drop. It then stands on Today with buttons. A verdict is advice: the user decides. No answer means the idea stays as it is.
+5. Check and save.
+
+**Many ideas in one ranking**
+
+1. Keep one table with a row for each idea: name, verdict, score, hours, closest rival, reason, and the test that would change the verdict. Save it outside the repository, beside the study, not only inside a page or an archive.
+2. Write or correct one record of type `Study`. Its answer says how many ideas were judged, the first three in order with verdict and test, and what moved since last time. Give a score its scale: scores of two studies do not compare.
+3. The order changes later: correct the record in the same session. The site does not notice it by itself.
+4. Only an idea that the user wants to test gets its own folder. Do not make one for every row.
 
 ## Make a guide
 

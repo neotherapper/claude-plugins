@@ -25,6 +25,10 @@ Every score cites the evidence behind it. Outputs land in the project's idea vau
 
 Read `evaluator.md` and follow it from Step 0. It owns the whole pipeline: the modes (single vs family), vault promotion rules, agent dispatch, and outputs.
 
+## Where the files go
+
+If `~/.config/idea-forge/config.yaml` exists (or the file named by `$IDEA_FORGE_CONFIG`), the user keeps plans in one repository and sees them on an overview site. Then read "A score or a ranking of ideas" in `../product-plan/references/documents.md` before you write a file, and write the card and the research into the work folder it describes. The run is done when that folder is saved, not when the card is written. Without that file, use the paths below in the current project.
+
 ## Files
 
 | File | Role |
