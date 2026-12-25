@@ -42,13 +42,19 @@ The header needs `type`, `title` and `description` (one line, 160 characters at 
 | `genre` | games | `tower-defence`, `strategy`, `action`, `survival`, `management`, `tactics-rpg`, `puzzle`, `card`, `casual`, `story` |
 | `subgenre`, `parent` | no | Free text for the finer genre; the launcher the game sits in |
 | `next` | no, but always fill it | One step that can be done this week |
-| `waiting_on_owner` | no | A list of `{id, ask, choices, since}`. `id`, `ask` and `since` are required. `id`: lowercase letters, digits and hyphens, used once in the plan. Each choice is one line of text, in quotes if it holds `: ` |
+| `waiting_on_owner` | no | A list of `{id, ask, choices, since}`. `id`, `ask` and `since` are required. `id`: lowercase letters, digits and hyphens, used once in the plan. Each choice is one line of text, in quotes if it holds `: `. Optional: `stops`, `suggest`, `because`, `compare`, see below |
 | `gate` | no | The experiment that decides, as `<slug>--<short-name>` |
-| `url`, `code`, `channels`, `ideas` | no | Address; code folder, relative to the folder that holds the user's projects; list of channels; list of related idea slugs |
+| `url`, `check_url`, `code`, `channels`, `ideas` | no | Address; an address that the server itself answers, or a list of them; code folder, relative to the folder that holds the user's projects; list of channels; list of related idea slugs |
 
 `gate` and `north_star.experiment` must name an experiment file that exists. Without one, use `{measure, target, by}` and no `gate`.
 
 Never write `stage` into `status`.
+
+**A question the user can answer in one look.** The overview site shows five questions a day, in the order of what they stop. Ask only what an agent cannot decide: a guess that is easy to change is your decision, marked "our guess".
+
+- `stops`: `money` (a way to earn stays closed), `broken` (something users meet is broken or unsafe), `work` (the next step cannot go on; also when the line is missing) or `nothing` (nice to know).
+- `suggest`: the choice you would take, word for word as in `choices`, and `because`: one sentence with the reason. Leave both out when you have no reason.
+- `compare`: up to four product slugs when the question is which product to choose. The site then shows them side by side.
 
 **Sections, all five, in this order:**
 
@@ -94,6 +100,9 @@ waiting_on_owner:
     ask: "Which part should people pay for: own recipes or step reminders?"
     choices: ["Own recipes", "Step reminders"]
     since: "2027-01-05"
+    stops: money
+    suggest: "Step reminders"
+    because: "Both rivals give recipes away, neither has reminders"
 channels: [baking-forums]
 stale_after: "2027-04-05"
 generated: {by: claude-code/product-plan, at: "2027-01-05T10:00:00Z"}
