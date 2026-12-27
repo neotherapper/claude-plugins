@@ -1,7 +1,7 @@
 {
   "metadata": {
     "skill_name": "idea-evaluator",
-    "skill_path": "/Users/georgiospilitsoglou/Developer/projects/nikai/.claude/skills/idea-evaluator",
+    "skill_path": ".claude/skills/idea-evaluator",
     "executor_model": "claude-sonnet-4-6",
     "timestamp": "2026-03-26T21:35:48Z",
     "evals_run": ["greek-schools-directory", "greek-salary-calculator"],

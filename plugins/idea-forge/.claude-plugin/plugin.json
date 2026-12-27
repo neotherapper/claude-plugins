@@ -1,14 +1,14 @@
 {
   "name": "idea-forge",
-  "version": "0.2.0",
+  "version": "0.6.2",
   "author": {
     "name": "Georgios Pilitsoglou",
     "url": "https://pilitsoglou.com",
     "github": "neotherapper"
   },
-  "description": "Two-stage business idea pipeline: surface opportunity gaps and evaluate viability.",
+  "description": "Business idea pipeline and product plans: surface opportunity gaps, evaluate viability, and keep one plan for each app, game or channel.",
   "homepage": "https://github.com/neotherapper/claude-plugins/tree/main/plugins/idea-forge",
   "repository": "https://github.com/neotherapper/claude-plugins",
   "license": "MIT",
-  "keywords": ["business-ideas", "idea-generation", "idea-evaluation", "market-research", "startup"]
+  "keywords": ["business-ideas", "idea-generation", "idea-evaluation", "market-research", "startup", "product-plan"]
 }

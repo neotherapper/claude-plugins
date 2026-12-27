@@ -64,6 +64,16 @@ Skills in `plugins/aegis/skills/`:
 |-------|------|-----------------|
 | `site-security` | `plugins/aegis/skills/site-security/SKILL.md` | User asks to scan for vulnerabilities, check CVEs, security coverage, or runs `/aegis:scan` |
 
+### idea-forge — Ideas and Product Plans
+
+Skills in `plugins/idea-forge/skills/`:
+
+| Skill | Path | When to activate |
+|-------|------|-----------------|
+| `generate` | `plugins/idea-forge/skills/generate/SKILL.md` | User wants new ideas from the research already in the idea vault |
+| `evaluate` | `plugins/idea-forge/skills/evaluate/SKILL.md` | User asks whether a specific idea is worth building |
+| `product-plan` | `plugins/idea-forge/skills/product-plan/SKILL.md` | User asks to plan an app, game or channel, update a plan, run an experiment, or asks "what needs me" |
+
 ## Intent → Skill Mapping
 
 When the user's request matches any of these patterns, load and follow the corresponding skill:
@@ -95,6 +105,12 @@ When the user's request matches any of these patterns, load and follow the corre
 | "security coverage for..." | `site-security` |
 | "check my site's security" | `site-security` |
 | "/aegis:scan" | `site-security` |
+| "find ideas in [domain]" / "what could I build in X?" | `generate` |
+| "is this idea worth building?" | `evaluate` |
+| "plan this app" / "plan this game" / "plan my channel" | `product-plan` |
+| "update the plan for..." | `product-plan` |
+| "new experiment for..." / "close the experiment..." | `product-plan` |
+| "what needs me?" | `product-plan` |
 
 ## Execution Rules
 
